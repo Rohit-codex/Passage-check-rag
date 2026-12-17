@@ -123,6 +123,9 @@ form.addEventListener("submit", async (event) => {
   status.textContent = pending;
   try {
     const response = await fetch(`/api/ask?${query}`);
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      throw new Error("The service didn’t return an answer. Try again in a moment.");
+    }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
     const answerTitles = { extractive: "Extractive answer", "evidence-extractive": "Evidence extracts",

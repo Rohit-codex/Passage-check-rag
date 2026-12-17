@@ -19,7 +19,7 @@ COPY data/ data/
 COPY results/ results/
 COPY --from=ui /app/.cache/web/guide.js .cache/web/guide.js
 COPY --from=ui /app/node_modules/motion/dist/motion.js node_modules/motion/dist/motion.js
-RUN python -c "from pathlib import Path; from fastembed import TextEmbedding; from raglab.retrieval import MODEL; TextEmbedding(MODEL, cache_dir=str(Path('.cache/embeddings')), threads=2)"
+RUN python -c "from pathlib import Path; from raglab.browser import BrowserLab; BrowserLab(Path('data'), Path('.cache/embeddings'), None, 8080, None, False).build_dense_index()"
 RUN chown -R 65534:65534 .cache/embeddings
 USER 65534:65534
 CMD ["python", "-m", "raglab.browser", "--host", "0.0.0.0", "--direct-prompt"]

@@ -2,6 +2,7 @@ from importlib import import_module
 from importlib.util import find_spec
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -31,6 +32,23 @@ class DenseTests(unittest.TestCase):
     def setUpClass(cls):
         # Initialize real NumPy before temporarily replacing the encoder module.
         import_module("numpy")
+
+    def test_prebuilt_index_skips_embedding_the_documents_at_runtime(self):
+        np = import_module("numpy")
+        chunks = [Chunk("first", 0, 5, "first"), Chunk("second", 0, 6, "second")]
+
+        class QueryOnlyEncoder:
+            def embed(self, texts):
+                if texts != ["query"]:
+                    raise AssertionError("The prebuilt index should provide corpus vectors.")
+                return [[0, 1]]
+
+        fastembed = SimpleNamespace(TextEmbedding=lambda *args, **kwargs: QueryOnlyEncoder())
+        with TemporaryDirectory() as temporary, patch.dict(sys.modules, {"fastembed": fastembed}):
+            index = Path(temporary) / "index.npy"
+            np.save(index, np.eye(2, dtype=np.float32), allow_pickle=False)
+            retriever = Dense(chunks, Path(temporary), index_path=index)
+            self.assertEqual(retriever.rank("query", 1), [chunks[1]])
 
     def test_ranks_by_cosine_similarity_instead_of_vector_length(self):
         aligned = Chunk("aligned", 0, 7, "aligned")

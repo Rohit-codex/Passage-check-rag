@@ -1,6 +1,7 @@
 """Serve the lab's browser demo on the local machine."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -20,7 +21,7 @@ from .lexical_answer import OfflineAnswerer
 from .lexical_retrieval import LexicalRetriever
 from .local_model import LocalModelAnswerer
 from .offline_guide import load_guide
-from .retrieval import BM25, ContextualHybrid, Dense, Hybrid, topic_hybrid
+from .retrieval import BM25, MODEL, ContextualHybrid, Dense, Hybrid, topic_hybrid
 
 
 WEB_DIR = Path(__file__).with_name("web")
@@ -49,6 +50,8 @@ class BrowserLab:
             self.documents = {**self.documents, **browser_documents}
         self.chunks = chunk_documents(self.documents.values(), size=100, overlap=35)
         self.cache_dir = cache_dir
+        index_inputs = json.dumps([MODEL, [chunk.text for chunk in self.chunks]])
+        self.dense_index = cache_dir / f"browser-{hashlib.sha256(index_inputs.encode()).hexdigest()}.npy"
         self.keyword = BM25(self.chunks)
         self.lexical = LexicalRetriever(self.chunks, self.documents)
         self.guide = load_guide(data_dir, self.documents, self.lexical)
@@ -70,6 +73,10 @@ class BrowserLab:
             local_answerer = LocalModelAnswerer(local_model, port=local_port, cache_dir=generation_cache, **options)
             self.answerers["local"] = EvidenceCheckedAnswerer(local_answerer)
 
+    def build_dense_index(self):
+        dense = Dense(self.chunks, self.cache_dir)
+        dense.np.save(self.dense_index, dense.vectors, allow_pickle=False)
+
     def retrieve(self, question, retriever):
         if retriever == "bm25":
             return self.keyword.rank(question, 5)
@@ -79,7 +86,8 @@ class BrowserLab:
             return self.guide.rank(question, 8)
         with self.dense_lock:
             if self.dense is None:
-                self.dense = Dense(self.chunks, self.cache_dir)
+                options = {"index_path": self.dense_index} if self.dense_index.is_file() else {}
+                self.dense = Dense(self.chunks, self.cache_dir, **options)
             if retriever in {"topic", "focused"}:
                 if self.topic_retriever is None:
                     self.topic_retriever = topic_hybrid(self.chunks, self.dense, self.documents)

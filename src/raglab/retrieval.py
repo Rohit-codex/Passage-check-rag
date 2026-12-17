@@ -41,7 +41,7 @@ class BM25:
 
 
 class Dense:
-    def __init__(self, chunks, cache_dir):
+    def __init__(self, chunks, cache_dir, *, index_path=None):
         try:
             import numpy as np
             from fastembed import TextEmbedding
@@ -50,6 +50,11 @@ class Dense:
         self.np = np
         self.chunks = tuple(chunks)
         self.encoder = TextEmbedding(MODEL, cache_dir=str(cache_dir), threads=2)
+        if index_path is not None:
+            self.vectors = np.load(index_path, allow_pickle=False)
+            if self.vectors.ndim != 2 or len(self.vectors) != len(self.chunks) or self.vectors.dtype != np.float32:
+                raise ValueError("The prebuilt embedding index does not match the corpus.")
+            return
         # Small embedding batches limit peak memory in the attention layers.
         embeddings = self.encoder.embed([chunk.text for chunk in self.chunks], batch_size=8)
         self.vectors = self._normalize(list(embeddings))
