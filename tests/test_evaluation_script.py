@@ -5,13 +5,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from raglab.evaluation import score_review
+from raglab.evaluation import evaluation_dashboard, score_review
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class EvaluationScriptTests(unittest.TestCase):
+    def test_saved_reviews_work_with_lf_checkouts(self):
+        saved_results = ROOT / "results"
+        with tempfile.TemporaryDirectory() as temporary:
+            checkout = Path(temporary)
+            for path in saved_results.glob("*.json"):
+                (checkout / path.name).write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
+            self.assertEqual(evaluation_dashboard(checkout), evaluation_dashboard(saved_results))
+
     def run_script(self, *arguments):
         return subprocess.run(
             (sys.executable, "scripts/evaluate.py", *arguments), cwd=ROOT, check=True,

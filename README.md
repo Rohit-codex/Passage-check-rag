@@ -2,6 +2,8 @@
 
 **RAG Answer Quality Lab**
 
+[Try the live demo](https://passagecheck.onrender.com/)
+
 PassageCheck answers questions over 25 pinned FastAPI tutorials and shows the passages behind each answer. The evaluation harness compares keyword and semantic retrieval on the same question set, then checks whether the retrieved evidence supports the answer's claims.
 
 | Submission deliverable | Location |

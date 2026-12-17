@@ -53,21 +53,25 @@ def report_for_review(path):
     report = json.loads(raw)
     if not report["rows"] or any("abstained" not in row for row in report["rows"]):
         raise ValueError("This report has no answers. Evaluate with an answer generator first.")
-    return report, hashlib.sha256(raw).hexdigest()
+    normalized = raw.replace(b"\r\n", b"\n")
+    # Keep legacy raw and Windows fingerprints valid after a Git checkout.
+    variants = (normalized, raw, normalized.replace(b"\n", b"\r\n"))
+    fingerprints = tuple(hashlib.sha256(value).hexdigest() for value in variants)
+    return report, fingerprints
 
 
 def review_template(path):
-    report, fingerprint = report_for_review(path)
-    return {"report_sha256": fingerprint, "labels": [
+    report, fingerprints = report_for_review(path)
+    return {"report_sha256": fingerprints[0], "labels": [
         {"id": row["id"], "retriever": row["retriever"], "claim_supported": [None] * len(row["claims"]),
          "correct": None, "note": ""} for row in report["rows"]
     ]}
 
 
 def reviewed_rows(path, label_path):
-    report, fingerprint = report_for_review(path)
+    report, fingerprints = report_for_review(path)
     review = json.loads(label_path.read_text(encoding="utf-8"))
-    if review["report_sha256"] != fingerprint:
+    if review["report_sha256"] not in fingerprints:
         raise ValueError("These labels belong to another report.")
     rows = {(row["retriever"], row["id"]): row for row in report["rows"]}
     seen = set()
