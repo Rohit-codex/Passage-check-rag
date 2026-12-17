@@ -6,6 +6,7 @@
 .env*
 node_modules
 **/__pycache__
+**/*.egg-info
 **/*.pyc
 results/run.json
 results/qwen-replay.json

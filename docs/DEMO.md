@@ -1,8 +1,8 @@
 # 60-second demo
 
-[Watch the narrated demo](demo.mp4) or follow the steps below with the saved reports open.
+Follow the steps below with the saved reports open.
 
-This walkthrough uses saved answers from the held-out benchmark. Both answerers received the same five passages from BM25 for each question. Citation numbers are **passage ranks within that answer**, so open the passage with the corresponding `rank` to check what it says. [Qwen run](results/qwen-paired.json) · [Extractive run](results/held-out.json)
+This walkthrough uses saved answers from the held-out benchmark. Both answerers received the same five passages from BM25 for each question. Citation numbers are **passage ranks within that answer**, so open the passage with the corresponding `rank` to check what it says. [Qwen run](../results/qwen-paired.json) · [Extractive run](../results/held-out.json)
 
 | Time | What to show |
 | --- | --- |

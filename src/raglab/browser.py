@@ -24,9 +24,10 @@ from .retrieval import BM25, ContextualHybrid, Dense, Hybrid, topic_hybrid
 
 
 WEB_DIR = Path(__file__).with_name("web")
-RESULTS_DIR = WEB_DIR.parents[1] / "results"
-MOTION_BUNDLE = WEB_DIR.parents[1] / "node_modules" / "motion" / "dist" / "motion.js"
-GUIDE_BUNDLE = WEB_DIR.parents[1] / ".cache" / "web" / "guide.js"
+PROJECT_DIR = WEB_DIR.parents[2]
+RESULTS_DIR = PROJECT_DIR / "results"
+MOTION_BUNDLE = PROJECT_DIR / "node_modules" / "motion" / "dist" / "motion.js"
+GUIDE_BUNDLE = PROJECT_DIR / ".cache" / "web" / "guide.js"
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/assets/app.js": ("app.js", "text/javascript; charset=utf-8"),

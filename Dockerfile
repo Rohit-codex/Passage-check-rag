@@ -2,7 +2,7 @@ FROM node:22-bookworm-slim AS ui
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY raglab/web/guide.jsx raglab/web/guide.jsx
+COPY src/raglab/web/guide.jsx src/raglab/web/guide.jsx
 RUN npm run build:ui
 
 FROM python:3.12-slim-bookworm
@@ -12,7 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --upgrade pip==26.3.1 setuptools==84.1.0 \
     && pip install --no-cache-dir -r requirements.txt
-COPY raglab/ raglab/
+COPY pyproject.toml ./
+COPY src/ src/
+RUN pip install --no-cache-dir --no-build-isolation -e .
 COPY data/ data/
 COPY results/ results/
 COPY --from=ui /app/.cache/web/guide.js .cache/web/guide.js
