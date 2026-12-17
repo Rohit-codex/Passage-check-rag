@@ -1,0 +1,180 @@
+{
+  "report_sha256": "adaf3eff69a78e809593fd5f3ad1c44737ddb87e443cb1dbb8b537510ec1de9d",
+  "labels": [
+    {
+      "id": "offline-guide-01",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The quote refers to alternative OpenAPI tools and omits Starlette inheritance."
+    },
+    {
+      "id": "offline-guide-02",
+      "retriever": "guide",
+      "claim_supported": [
+        false
+      ],
+      "correct": true,
+      "note": "Directly answers the question about return types. The cited span lists those types but does not establish the added JSON conversion claim."
+    },
+    {
+      "id": "offline-guide-03",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names BaseModel as the class to inherit from."
+    },
+    {
+      "id": "offline-guide-04",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names OpenAPI and the interactive docs."
+    },
+    {
+      "id": "offline-guide-05",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Quote gives an import instruction, not the UploadFile superclass."
+    },
+    {
+      "id": "offline-guide-06",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Confirms decorator dependencies can raise exceptions."
+    },
+    {
+      "id": "offline-guide-07",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Specifies headers as an example of a decorator dependency request requirement."
+    },
+    {
+      "id": "offline-guide-08",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Correct registration class and supported inheritance detail."
+    },
+    {
+      "id": "offline-guide-09",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The related encoder advice does not name what the json argument accepts."
+    },
+    {
+      "id": "offline-guide-10",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Mentions HTTPX without saying TestClient is based on it."
+    },
+    {
+      "id": "offline-guide-11",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Points to BackgroundTasks for small tasks or shared objects."
+    },
+    {
+      "id": "offline-guide-12",
+      "retriever": "guide",
+      "claim_supported": [
+        false
+      ],
+      "correct": true,
+      "note": "Names Celery correctly, but neither cited passage contains Celery; it occurs in the gap between spans."
+    },
+    {
+      "id": "offline-guide-13",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The quote confirms that a body model attribute defaulted to None can be omitted."
+    },
+    {
+      "id": "offline-guide-14",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "The cited GraphQL example directly supplies a counterexample to POST being limited to creation."
+    },
+    {
+      "id": "offline-guide-15",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained when both file methods are documented."
+    },
+    {
+      "id": "offline-guide-16",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "The example supplies the decorator but omits the JSON returned by the root route."
+    },
+    {
+      "id": "offline-guide-17",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Confirms custom error headers and JSON-compatible detail, which includes a list."
+    },
+    {
+      "id": "offline-guide-18",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    },
+    {
+      "id": "offline-guide-19",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    },
+    {
+      "id": "offline-guide-20",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    }
+  ]
+}

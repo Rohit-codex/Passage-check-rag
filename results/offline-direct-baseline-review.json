@@ -1,0 +1,164 @@
+{
+  "report_sha256": "8110510aa2d37b8aca49c1c4f1270f2afa84275a5ee8a05735f427108a735999",
+  "labels": [
+    {
+      "id": "offline-direct-01",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without giving the list-valued Query declaration."
+    },
+    {
+      "id": "offline-direct-02",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Explains how to declare a list as a query parameter, without explaining element validation for a bare list."
+    },
+    {
+      "id": "offline-direct-03",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains on an answerable question about deprecation."
+    },
+    {
+      "id": "offline-direct-04",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without naming the enum member's value attribute."
+    },
+    {
+      "id": "offline-direct-05",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without explaining the double slash."
+    },
+    {
+      "id": "offline-direct-06",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Repeats the numeric range without naming the client-error category."
+    },
+    {
+      "id": "offline-direct-07",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names HTTP 201 for Created."
+    },
+    {
+      "id": "offline-direct-08",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Confirms support and explains RedirectResponse is a Response subclass."
+    },
+    {
+      "id": "offline-direct-09",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Explains that the union is neither a valid Pydantic type nor a single Response class."
+    },
+    {
+      "id": "offline-direct-10",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without identifying the callable requirement."
+    },
+    {
+      "id": "offline-direct-11",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that the created dependency-class instance goes to commons."
+    },
+    {
+      "id": "offline-direct-12",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Shows the enum heading and motivation but omits whether FastAPI accepts enum-valued tags."
+    },
+    {
+      "id": "offline-direct-13",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that all following parameters are keyword arguments."
+    },
+    {
+      "id": "offline-direct-14",
+      "retriever": "bm25",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Confirms nested enum members can be returned but does not explain serialization to the member's value."
+    },
+    {
+      "id": "offline-direct-15",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without giving either the default limit or input type."
+    },
+    {
+      "id": "offline-direct-16",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without naming the test file or relative import."
+    },
+    {
+      "id": "offline-direct-17",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains without answering either question."
+    },
+    {
+      "id": "offline-direct-18",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains on an out-of-corpus Docker setting."
+    },
+    {
+      "id": "offline-direct-19",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains on an out-of-corpus Loki setting."
+    },
+    {
+      "id": "offline-direct-20",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains on an out-of-corpus CDN setting."
+    }
+  ]
+}

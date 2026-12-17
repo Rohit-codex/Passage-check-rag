@@ -1,0 +1,179 @@
+{
+  "report_sha256": "096c1f9f74491c76469f15fc3a3ee6fa6f30c4741d81b5263fce0dc84004cb98",
+  "labels": [
+    {
+      "id": "offline-direct-01",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Defines query strings but omits repeated-key behavior and list-valued Query."
+    },
+    {
+      "id": "offline-direct-02",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Discusses startswith and tuple arguments rather than bare-list validation."
+    },
+    {
+      "id": "offline-direct-03",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained even though Query(deprecated=True) is documented."
+    },
+    {
+      "id": "offline-direct-04",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Answers with the enum member's value attribute."
+    },
+    {
+      "id": "offline-direct-05",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained despite the documented double slash for a leading slash."
+    },
+    {
+      "id": "offline-direct-06",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Repeats the numeric range without naming the client-error category."
+    },
+    {
+      "id": "offline-direct-07",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Gives HTTP 201 Created."
+    },
+    {
+      "id": "offline-direct-08",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Indicates direct support and names the Response superclass."
+    },
+    {
+      "id": "offline-direct-09",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Mentions an invalid database-object annotation rather than explaining why the particular union fails."
+    },
+    {
+      "id": "offline-direct-10",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Gives a permissible example rather than the callable requirement."
+    },
+    {
+      "id": "offline-direct-11",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Describes constructor analysis, not the class instance passed to commons."
+    },
+    {
+      "id": "offline-direct-12",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Mentions tag consistency and uses an Enum heading; does not explain support for enum values as tags."
+    },
+    {
+      "id": "offline-direct-13",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained despite the keyword-only syntax being documented."
+    },
+    {
+      "id": "offline-direct-14",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Confirms nested enums are returnable, but the other quote is unrelated and omits serialization to the member value."
+    },
+    {
+      "id": "offline-direct-15",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Neither quote supplies the requested limit default or q type."
+    },
+    {
+      "id": "offline-direct-16",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Neither quote supplies the test filename or the relative import."
+    },
+    {
+      "id": "offline-direct-17",
+      "retriever": "guide",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Names both Response subclasses; the other quote discusses Body returning a FieldInfo subclass rather than direct Response handling."
+    },
+    {
+      "id": "offline-direct-18",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention on a question outside the corpus."
+    },
+    {
+      "id": "offline-direct-19",
+      "retriever": "guide",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention on a question outside the corpus."
+    },
+    {
+      "id": "offline-direct-20",
+      "retriever": "guide",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Returns generic query syntax on an unsupported question about CDN configuration."
+    }
+  ]
+}

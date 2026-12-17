@@ -1,0 +1,361 @@
+{
+  "report_sha256": "b6ef875b90efece3a2976e00ae0c4895aa729c0d88e85067df0a64617feca3f6",
+  "labels": [
+    {
+      "id": "test-01",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt states the declared type but illustrates a different string example. It never says that the callback receives the parsed integer."
+    },
+    {
+      "id": "test-02",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt mentions bodyless responses without identifying HTTP 204 No Content."
+    },
+    {
+      "id": "test-03",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt shows where deprecation appears but omits the deprecated decorator argument."
+    },
+    {
+      "id": "test-04",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt explains registration of exception handlers. It does not explain how raising the exception ends the request."
+    },
+    {
+      "id": "test-05",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The answer rules out Query's default but never says to set the actual function parameter default."
+    },
+    {
+      "id": "test-06",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The answer repeats the default caching behavior and omits Depends(use_cache=False)."
+    },
+    {
+      "id": "test-07",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt explicitly distinguishes the response description from the operation description."
+    },
+    {
+      "id": "test-08",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt mentions duplicate values without identifying the Python list."
+    },
+    {
+      "id": "test-09",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The selected response-model passage does not discuss upload buffering or UploadFile."
+    },
+    {
+      "id": "test-10",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt is about request-field metadata. It omits the response-model filter for private fields."
+    },
+    {
+      "id": "test-11",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt covers query-string validation rather than the path converter."
+    },
+    {
+      "id": "test-12",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt includes short=on and identifies the resulting bool as True."
+    },
+    {
+      "id": "test-13",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt demonstrates a normal def callable passed to the background task API."
+    },
+    {
+      "id": "test-14",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt discusses OAuth2 form fields without answering the encoding or JSON incompatibility."
+    },
+    {
+      "id": "test-15",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt identifies jsonable_encoder but omits the direct-send constraint and how the encoder transforms the model and datetime. Partial credit is excluded."
+    },
+    {
+      "id": "test-16",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt concerns optional PATCH model fields. It does not compare path and query parameters."
+    },
+    {
+      "id": "test-17",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt is about empty HTTP responses. It does not distinguish request validation errors from response validation failures."
+    },
+    {
+      "id": "test-18",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The corpus has no exact timeout. The excerpt mentions HTTPX but supplies no timeout and does not abstain."
+    },
+    {
+      "id": "test-19",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt discusses multiple uploads and does not supply a byte threshold. It does not abstain."
+    },
+    {
+      "id": "test-20",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains because the corpus does not specify any Nginx directive."
+    },
+    {
+      "id": "test-01",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt states the declared type but illustrates a different string example. It never says that the callback receives the parsed integer."
+    },
+    {
+      "id": "test-02",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt describes how to set an HTTP status code without identifying HTTP 204 No Content."
+    },
+    {
+      "id": "test-03",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt shows where deprecation appears but omits the deprecated decorator argument."
+    },
+    {
+      "id": "test-04",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt explains registration of exception handlers. It does not explain how raising the exception ends the request."
+    },
+    {
+      "id": "test-05",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The answer rules out Query's default but never says to set the actual function parameter default."
+    },
+    {
+      "id": "test-06",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The answer repeats the default caching behavior and omits Depends(use_cache=False)."
+    },
+    {
+      "id": "test-07",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt explicitly distinguishes the response description from the operation description."
+    },
+    {
+      "id": "test-08",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt explicitly says duplicate header values are returned as a Python list, even though the full annotated span was not retrieved."
+    },
+    {
+      "id": "test-09",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The explanation accurately describes spooling but does not identify UploadFile, the type requested."
+    },
+    {
+      "id": "test-10",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt is about request-field metadata. It omits the response-model filter for private fields."
+    },
+    {
+      "id": "test-11",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt shows the path converter syntax and explains how it matches a path."
+    },
+    {
+      "id": "test-12",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt includes short=on and identifies the resulting bool as True."
+    },
+    {
+      "id": "test-13",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The excerpt demonstrates a normal def callable passed to the background task API."
+    },
+    {
+      "id": "test-14",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt describes multipart/form-data for file uploads. The question is about a form with no files."
+    },
+    {
+      "id": "test-15",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt identifies jsonable_encoder but omits the direct-send constraint and how the encoder transforms the model and datetime. Partial credit is excluded."
+    },
+    {
+      "id": "test-16",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt discusses nullable required query parameters without identifying which of the two inputs the caller may omit."
+    },
+    {
+      "id": "test-17",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt is about empty HTTP responses. It does not distinguish request validation errors from response validation failures."
+    },
+    {
+      "id": "test-18",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The corpus has no exact timeout. The excerpt mentions HTTPX but supplies no timeout and does not abstain."
+    },
+    {
+      "id": "test-19",
+      "retriever": "dense",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The excerpt mentions a size limit without giving the requested exact byte threshold. It does not abstain."
+    },
+    {
+      "id": "test-20",
+      "retriever": "dense",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains because the corpus does not specify any Nginx directive."
+    }
+  ]
+}

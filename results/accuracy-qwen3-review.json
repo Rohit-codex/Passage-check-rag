@@ -1,0 +1,210 @@
+{
+  "report_sha256": "f1970d43172d81ca36bbf6e8851dde76adbc1d0adeef821544ffc73a831adc32",
+  "labels": [
+    {
+      "id": "accuracy-01",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Names pattern. Rank 4 supports the anchored fixedquery example."
+    },
+    {
+      "id": "accuracy-02",
+      "retriever": "focused",
+      "claim_supported": [
+        false,
+        true,
+        false
+      ],
+      "correct": false,
+      "note": "Omitted tags and substituted generic advice about paths and schema."
+    },
+    {
+      "id": "accuracy-03",
+      "retriever": "focused",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names jsonable_encoder and correctly describes the output as Python data."
+    },
+    {
+      "id": "accuracy-04",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Rank 1 has the exact JSON error."
+    },
+    {
+      "id": "accuracy-05",
+      "retriever": "focused",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withheld an answerable question. The expected value is Successful response."
+    },
+    {
+      "id": "accuracy-06",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "A list of UploadFile is one sufficient form. Cited ranks jointly describe the association and encoding."
+    },
+    {
+      "id": "accuracy-07",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "The dependency tutorial explicitly permits both combinations."
+    },
+    {
+      "id": "accuracy-08",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Ranks 1 and 7 give the async seek example."
+    },
+    {
+      "id": "accuracy-09",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Correctly answers yes. The schema background in rank 3 is extra."
+    },
+    {
+      "id": "accuracy-10",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        false,
+        true
+      ],
+      "correct": false,
+      "note": "The main shortcut is correct, but the second example assigns Depends() without the required parameter type annotation."
+    },
+    {
+      "id": "accuracy-11",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Rank 1 explicitly documents the argument and false setting."
+    },
+    {
+      "id": "accuracy-12",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Ranks 1 and 2 explicitly forbid a body. Ranks 5 and 6 establish the documentation behavior."
+    },
+    {
+      "id": "accuracy-13",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "The model_copy and update arguments are both present."
+    },
+    {
+      "id": "accuracy-14",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Correctly answers both the docstring and Markdown parts."
+    },
+    {
+      "id": "accuracy-15",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        false,
+        true
+      ],
+      "correct": true,
+      "note": "Both primary facts are correct. Cited rank 2 does not establish the scalar query rule."
+    },
+    {
+      "id": "accuracy-16",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Cited ranks establish the decorator, OpenAPI location, and status constants."
+    },
+    {
+      "id": "accuracy-17",
+      "retriever": "focused",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Both requested details are directly supported."
+    },
+    {
+      "id": "accuracy-18",
+      "retriever": "focused",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct structured abstention on an out-of-corpus question."
+    },
+    {
+      "id": "accuracy-19",
+      "retriever": "focused",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "The text reports missing evidence, but it was returned as a cited claim rather than a structured abstention."
+    },
+    {
+      "id": "accuracy-20",
+      "retriever": "focused",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "TestClient is an HTTP test client, not a build backend. The citations never discuss wheel publishing."
+    }
+  ]
+}

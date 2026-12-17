@@ -1,0 +1,164 @@
+{
+  "report_sha256": "d9656d2b0f8679c94000c8d52b9bf30ef699ab6ee9b1477100120723d58ca010",
+  "labels": [
+    {
+      "id": "offline-01",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Describes Field's purpose; omits the import source."
+    },
+    {
+      "id": "offline-02",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "Truncated before any complete factual claim or type."
+    },
+    {
+      "id": "offline-03",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Discusses optional values in responses, not PUT replacement."
+    },
+    {
+      "id": "offline-04",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained on an answerable numeric validation question."
+    },
+    {
+      "id": "offline-05",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained despite the reusable type-alias option in the corpus."
+    },
+    {
+      "id": "offline-06",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Identifies RequestValidationError.body."
+    },
+    {
+      "id": "offline-07",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained on the effect of response_model_exclude on the schema."
+    },
+    {
+      "id": "offline-08",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Acknowledges multiple body parameters; omits the JSON key structure."
+    },
+    {
+      "id": "offline-09",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "HTTP response error headers are unrelated to TestClient request headers."
+    },
+    {
+      "id": "offline-10",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Awaiting the methods is established; threadpool execution is omitted."
+    },
+    {
+      "id": "offline-11",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Confirms support for both defaults and extra validation or annotations."
+    },
+    {
+      "id": "offline-12",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained on supported depth of sub-dependencies."
+    },
+    {
+      "id": "offline-13",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained despite the production command being documented."
+    },
+    {
+      "id": "offline-14",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained on both TestClient request settings."
+    },
+    {
+      "id": "offline-15",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained on both response filtering details."
+    },
+    {
+      "id": "offline-16",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained on both file-handling details."
+    },
+    {
+      "id": "offline-17",
+      "retriever": "bm25",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Supports Field metadata and the OpenAPI effect; omits the required upload package."
+    },
+    {
+      "id": "offline-18",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    },
+    {
+      "id": "offline-19",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    },
+    {
+      "id": "offline-20",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    }
+  ]
+}

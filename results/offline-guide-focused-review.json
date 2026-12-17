@@ -1,0 +1,180 @@
+{
+  "report_sha256": "ff0c935f8e1a00238e80d084a7bdc30fbf90531acd220a75e279498ed52c53e2",
+  "labels": [
+    {
+      "id": "offline-guide-01",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Discusses ecosystem alternatives without naming the superclass."
+    },
+    {
+      "id": "offline-guide-02",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Discusses setting response_model without answering whether list and int returns are allowed directly."
+    },
+    {
+      "id": "offline-guide-03",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names BaseModel as the base class for the request model."
+    },
+    {
+      "id": "offline-guide-04",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Locates the generated schema in OpenAPI and interactive docs."
+    },
+    {
+      "id": "offline-guide-05",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Names UploadFile's import path but omits its superclass."
+    },
+    {
+      "id": "offline-guide-06",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that decorator dependencies can raise exceptions just like normal dependencies."
+    },
+    {
+      "id": "offline-guide-07",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Describes a dependency with a dependency of its own, not a decorator dependency with a header requirement."
+    },
+    {
+      "id": "offline-guide-08",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names Starlette's HTTPException."
+    },
+    {
+      "id": "offline-guide-09",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Suggests jsonable_encoder for Pydantic inputs but omits the requested object or dict accepted by json."
+    },
+    {
+      "id": "offline-guide-10",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Names httpx and requests in a general tip but does not specify TestClient's underlying HTTP client."
+    },
+    {
+      "id": "offline-guide-11",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Recommends BackgroundTasks for small tasks or access to app objects."
+    },
+    {
+      "id": "offline-guide-12",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names Celery for separate heavy work."
+    },
+    {
+      "id": "offline-guide-13",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that fields made optional with defaults or None can be omitted."
+    },
+    {
+      "id": "offline-guide-14",
+      "retriever": "lexical",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Names GraphQL but presents POST-to-create as a bare rule and does not clarify the framework's lack of enforcement."
+    },
+    {
+      "id": "offline-guide-15",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstains on an answerable question about file methods."
+    },
+    {
+      "id": "offline-guide-16",
+      "retriever": "lexical",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Gives @app.get but omits the Hello World return value."
+    },
+    {
+      "id": "offline-guide-17",
+      "retriever": "lexical",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Supports custom error headers and permits any JSON-compatible detail, which includes lists."
+    },
+    {
+      "id": "offline-guide-18",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains on an out-of-corpus AWS detail."
+    },
+    {
+      "id": "offline-guide-19",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains on out-of-corpus key-management details."
+    },
+    {
+      "id": "offline-guide-20",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains on an out-of-corpus Redis detail."
+    }
+  ]
+}

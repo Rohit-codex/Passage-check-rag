@@ -1,0 +1,31 @@
+{
+  "report": "qwen-paired.json",
+  "report_sha256": "0b77d61b271a7b3006e2bb698889a8c2ed8d4727b8ef7ec777e2b98547795c88",
+  "original_paired_report": "held-out.json",
+  "original_paired_report_sha256": "b6ef875b90efece3a2976e00ae0c4895aa729c0d88e85067df0a64617feca3f6",
+  "model": {
+    "alias": "qwen2.5-1.5b-q4-k-m",
+    "repository": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "runtime": {
+    "release": "b13335",
+    "commit": "c873d177e",
+    "platform": "Windows x86_64 Vulkan",
+    "archive_sha256": "fa8d292503cb37e6962828649550eeef45418c5ebb31a8503a1fef11199174cf",
+    "server_exe_sha256": "183d46bb17e1882673a7ace0047a6e9eae12603b18394c456dbb5b158b5bb893",
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "gpu_driver": "610.91",
+    "context_tokens": 4096
+  },
+  "decoding": {
+    "temperature": 0,
+    "seed": 42,
+    "maximum_output_tokens": 768,
+    "maximum_claims": 3,
+    "maximum_claim_characters": 320,
+    "cache": "Enabled for per-request recovery. The only prior requests in this cache were on the distinct tune split."
+  }
+}

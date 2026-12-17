@@ -1,0 +1,180 @@
+{
+  "report_sha256": "7329532a6b777a0082a10d35f126e5ef08d2d59c00539b9a9441c17b6e4ddda3",
+  "labels": [
+    {
+      "id": "offline-01",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Describes Field's purpose; omits the import source."
+    },
+    {
+      "id": "offline-02",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Identifies HttpUrl as the replacement for str."
+    },
+    {
+      "id": "offline-03",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Discusses optional values in responses, not PUT replacement."
+    },
+    {
+      "id": "offline-04",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "General validation metadata does not give gt=0."
+    },
+    {
+      "id": "offline-05",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Defines dependency injection and omits reuse of an Annotated type alias."
+    },
+    {
+      "id": "offline-06",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Identifies RequestValidationError.body."
+    },
+    {
+      "id": "offline-07",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that OpenAPI retains the complete model schema."
+    },
+    {
+      "id": "offline-08",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Acknowledges multiple body parameters; omits the JSON key structure."
+    },
+    {
+      "id": "offline-09",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Identifies the headers parameter and dictionary input."
+    },
+    {
+      "id": "offline-10",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Awaiting the methods is established; threadpool execution is omitted."
+    },
+    {
+      "id": "offline-11",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Discusses Pydantic Field instead of Cookie."
+    },
+    {
+      "id": "offline-12",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Editor support for nested data does not answer dependency nesting."
+    },
+    {
+      "id": "offline-13",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Abstained despite the production command being documented."
+    },
+    {
+      "id": "offline-14",
+      "retriever": "lexical",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Refers to external HTTP client docs and names neither parameter."
+    },
+    {
+      "id": "offline-15",
+      "retriever": "lexical",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Tuple conversion is correct; the first claim names response_model rather than response_model_include."
+    },
+    {
+      "id": "offline-16",
+      "retriever": "lexical",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Cited material supports file access and internal file methods; does not give close() or the full read example."
+    },
+    {
+      "id": "offline-17",
+      "retriever": "lexical",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Supports the OpenAPI effect; omits the required upload package."
+    },
+    {
+      "id": "offline-18",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    },
+    {
+      "id": "offline-19",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    },
+    {
+      "id": "offline-20",
+      "retriever": "lexical",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstained on an out-of-corpus question."
+    }
+  ]
+}

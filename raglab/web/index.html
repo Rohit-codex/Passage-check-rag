@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PassageCheck</title>
+  <link rel="preload" href="/assets/interface-font.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/motion.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/guide.js" defer></script>
+  <script src="/assets/evaluation.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#ask-lab">Skip to the question lab</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#top" aria-label="PassageCheck home"><span class="wordmark-mark" aria-hidden="true"></span>PassageCheck</a>
+      <nav aria-label="Page navigation">
+        <a href="#ask-lab">Question lab</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#guide">How it works</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <header class="hero">
+      <h1>PassageCheck</h1>
+      <p class="subtitle">RAG Answer Quality Lab</p>
+      <p class="hero-summary">Ask a question about FastAPI and check whether the retrieved docs support the answer.</p>
+    </header>
+    <section class="lab" id="ask-lab" aria-labelledby="lab-title" tabindex="-1">
+    <form class="panel question-panel" id="question-form">
+      <h2 id="lab-title">Ask the docs</h2>
+      <div class="examples">
+        <label for="example-question">Example questions</label>
+        <select id="example-question">
+          <option value="">Choose an example or type your own</option>
+          <optgroup label="Getting started">
+            <option value="What is FastAPI?">What is FastAPI?</option>
+            <option value="Where do I open the interactive API docs for my FastAPI app?">Where are the interactive API docs?</option>
+            <option value="What are path parameters in FastAPI?">What are path parameters?</option>
+            <option value="How does FastAPI recognize query parameters?">What are query parameters?</option>
+            <option value="What is a request body in FastAPI?">What is a request body?</option>
+            <option value="How do I raise an HTTP error in FastAPI?">How do I return an HTTP error?</option>
+          </optgroup>
+          <optgroup label="Common tasks">
+            <option value="How do I make a query parameter optional with a default value?">Optional query parameters</option>
+            <option value="What type does the callback see for item_id when /items/3 matches a path parameter declared as int?">Integer path parameters</option>
+            <option value="Which status code explicitly requires that there be no response body?">HTTP 204 and empty responses</option>
+            <option value="What is the difference between response_description and description on a path operation?">Response descriptions</option>
+            <option value="Do I need to rewrite a regular Python function using async def before adding it as a background task?">Background tasks</option>
+            <option value="How do I test a FastAPI application with TestClient?">Test an API with TestClient</option>
+          </optgroup>
+          <optgroup label="Evidence check">
+            <option value="What is the exact default timeout in seconds for an HTTPX TestClient request in this tutorial setup?">TestClient timeout (absent from the indexed docs)</option>
+          </optgroup>
+        </select>
+      </div>
+      <label for="question">Question</label>
+      <div class="question-entry">
+        <input id="question" name="q" value="How do I make a query parameter optional with a default value?" maxlength="500" required>
+        <button id="submit" type="submit" aria-label="Send question" title="Send question"><span aria-hidden="true">↑</span></button>
+      </div>
+      <div class="controls">
+        <div>
+          <label for="retriever">Retriever</label>
+          <select id="retriever" name="retriever">
+            <option value="bm25">BM25 · keyword search</option>
+            <option value="focused">Focused hybrid · compound questions</option>
+            <option value="guide">Guide BM25 · curated sources</option>
+          </select>
+        </div>
+        <div>
+          <label for="generator">Answer mode</label>
+          <select id="generator" name="generator">
+            <option value="evidence-extractive">Evidence extracts</option>
+            <option value="guide">Guide answers · offline</option>
+            <option value="local" hidden disabled>Local model</option>
+          </select>
+        </div>
+      </div>
+    </form>
+    <section class="panel answer-panel" aria-labelledby="answer-panel-title">
+    <h2 id="answer-panel-title">Answer</h2>
+    <p id="answer-placeholder">Your answer and its sources will appear here.</p>
+    <p id="status" role="status"></p>
+    <div id="result" hidden>
+      <div class="answer-card">
+        <h3 id="answer-title">Evidence extracts</h3>
+        <div id="answer"></div>
+      </div>
+      <details id="source-viewer" hidden>
+        <summary>View source</summary>
+        <section id="used-sources" aria-labelledby="used-sources-title" hidden>
+          <h2 id="used-sources-title">Sources used</h2>
+          <ol id="cited-passages"></ol>
+        </section>
+        <details id="other-sources" hidden>
+          <summary id="other-sources-label">Show other retrieved passages</summary>
+          <ol id="other-passages"></ol>
+        </details>
+      </details>
+    </div>
+    </section>
+    </section>
+
+    <section class="evaluation" id="evaluation" aria-labelledby="evaluation-title" tabindex="-1">
+      <h2 id="evaluation-title">Evaluation</h2>
+      <p class="evaluation-intro">Compare how often search finds the right evidence and how often cited passages support the answer.</p>
+      <p id="evaluation-status" role="status"></p>
+      <noscript><p>Enable JavaScript to view the saved benchmark results.</p></noscript>
+      <div id="evaluation-results" hidden>
+        <section class="evaluation-block" aria-labelledby="retrieval-metrics-title">
+          <div class="evaluation-heading">
+            <div>
+              <h3 id="retrieval-metrics-title">Retrieval hit-rate</h3>
+              <p id="retrieval-benchmark-info" class="evaluation-note" aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="retrieval-benchmark">Benchmark</label>
+              <select id="retrieval-benchmark">
+                <option value="capacity-retrieval">Capacity benchmark</option>
+                <option value="audit-retrieval">Pipeline audit</option>
+                <option value="held-out">Original held-out set</option>
+              </select>
+            </div>
+          </div>
+          <table class="evaluation-table" aria-labelledby="retrieval-metrics-title" aria-describedby="retrieval-metrics-note">
+            <thead><tr>
+              <th scope="col">Retriever</th>
+              <th scope="col">Hit rate</th>
+              <th scope="col">Evidence recall</th>
+              <th scope="col">MRR</th>
+            </tr></thead>
+            <tbody id="retrieval-metric-rows"></tbody>
+          </table>
+          <p id="retrieval-metrics-note" class="evaluation-note">A hit means the results include at least one reference passage. Evidence recall counts how much of the required evidence was found. Mean reciprocal rank (MRR) rewards finding the first match earlier.</p>
+        </section>
+        <section class="evaluation-block" aria-labelledby="faithfulness-title">
+          <h3 id="faithfulness-title">Answer faithfulness</h3>
+          <p id="review-benchmark-info" class="evaluation-note"></p>
+          <p id="accuracy-target" class="evaluation-note" hidden></p>
+          <table class="evaluation-table" aria-labelledby="faithfulness-title" aria-describedby="faithfulness-note">
+            <thead><tr>
+              <th scope="col">Retriever and answer mode</th>
+              <th scope="col">Supported claims</th>
+              <th scope="col">Correct answers</th>
+            </tr></thead>
+            <tbody id="faithfulness-rows"></tbody>
+          </table>
+          <p id="faithfulness-note" class="evaluation-note">Faithfulness measures whether cited passages support the claims that were reviewed. A faithful answer can still miss the question.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">How it works</h2>
+      <div class="guide-cards" id="guide-accordion">
+        <article class="guide-card" id="guide-question">
+          <h3>Ask a question</h3>
+          <p>Pick an example or ask about a specific FastAPI behavior.</p>
+          <details>
+            <summary>Why ask a specific question?</summary>
+            <p>A question like “What makes a query parameter optional?” gives the search a concrete behavior to look for in the docs.</p>
+          </details>
+          <a class="guide-action" href="#ask-lab">Try an example</a>
+        </article>
+        <article class="guide-card" id="guide-retrieval">
+          <h3>Search the docs</h3>
+          <p>The retriever ranks document chunks and passes the best matches to the answerer.</p>
+          <details>
+            <summary>Which retriever should I try?</summary>
+            <p>BM25 matches keywords. Focused hybrid combines keyword and semantic search and searches each part of a compound question. Guide BM25 searches a set of common questions with answers tied to the docs.</p>
+          </details>
+        </article>
+        <article class="guide-card" id="guide-answer">
+          <h3>Compare answer modes</h3>
+          <p>Choose a pairing based on the kind of answer you want.</p>
+          <details>
+            <summary>Which pairing should I use?</summary>
+            <ul class="guide-pairings">
+              <li><strong>BM25 + Evidence extracts</strong><span>Use this for a quick, verbatim quote from the docs or as an offline baseline.</span></li>
+              <li><strong>Guide BM25 + Guide answers</strong><span>Use this for common FastAPI questions when you want a short, cited answer without a local model.</span></li>
+              <li><strong>Focused hybrid + Qwen3 4B</strong><span>Use this for explanations or questions with several parts. This pairing scored 15/20 on the Accuracy benchmark.</span></li>
+            </ul>
+          </details>
+        </article>
+        <article class="guide-card" id="guide-evidence">
+          <h3>Check the evidence</h3>
+          <p>Choose <strong>View source</strong> below an answer and compare its claim with the passage.</p>
+          <details>
+            <summary>What if the source gives no answer?</summary>
+            <p>Try the TestClient timeout example. The indexed tutorial does not establish an exact timeout. Any exact number in the answer needs evidence.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

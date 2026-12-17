@@ -1,0 +1,11 @@
+.git
+.codex
+.agents
+.cache
+.venv
+.env*
+node_modules
+**/__pycache__
+**/*.pyc
+results/run.json
+results/qwen-replay.json

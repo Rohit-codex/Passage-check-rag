@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: passagecheck
+    runtime: docker
+    plan: free
+    healthCheckPath: /

@@ -1,0 +1,517 @@
+{
+  "evidence_check": "cited-literals-v1",
+  "before": {
+    "bm25": {
+      "retrieval": {
+        "hit": 0.5882352941176471,
+        "recall": 0.5882352941176471,
+        "all_evidence": 0.5882352941176471,
+        "mrr": 0.4362745098039216,
+        "answerable_count": 17,
+        "multi_evidence_count": 5,
+        "multi_all_evidence": 0.4
+      },
+      "answers": {
+        "faithfulness": 1.0,
+        "correctness": 0.2,
+        "false_answer_rate": 0.6666666666666666,
+        "false_abstention_rate": 0.0,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 2,
+          "false_abstentions": 0,
+          "scored_correctness": 20,
+          "correct_answers": 4,
+          "supported_claims": 19,
+          "reviewed_claims": 19
+        }
+      }
+    },
+    "dense": {
+      "retrieval": {
+        "hit": 0.6470588235294118,
+        "recall": 0.5882352941176471,
+        "all_evidence": 0.5294117647058824,
+        "mrr": 0.47058823529411764,
+        "answerable_count": 17,
+        "multi_evidence_count": 5,
+        "multi_all_evidence": 0.4
+      },
+      "answers": {
+        "faithfulness": 1.0,
+        "correctness": 0.3,
+        "false_answer_rate": 0.6666666666666666,
+        "false_abstention_rate": 0.0,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 2,
+          "false_abstentions": 0,
+          "scored_correctness": 20,
+          "correct_answers": 6,
+          "supported_claims": 19,
+          "reviewed_claims": 19
+        }
+      }
+    }
+  },
+  "after": {
+    "bm25": {
+      "retrieval": {
+        "hit": 0.5882352941176471,
+        "recall": 0.5882352941176471,
+        "all_evidence": 0.5882352941176471,
+        "mrr": 0.4362745098039216,
+        "answerable_count": 17,
+        "multi_evidence_count": 5,
+        "multi_all_evidence": 0.4
+      },
+      "answers": {
+        "faithfulness": 1.0,
+        "correctness": 0.2,
+        "false_answer_rate": 0.6666666666666666,
+        "false_abstention_rate": 0.0,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 2,
+          "false_abstentions": 0,
+          "scored_correctness": 20,
+          "correct_answers": 4,
+          "supported_claims": 19,
+          "reviewed_claims": 19
+        }
+      }
+    },
+    "dense": {
+      "retrieval": {
+        "hit": 0.6470588235294118,
+        "recall": 0.5882352941176471,
+        "all_evidence": 0.5294117647058824,
+        "mrr": 0.47058823529411764,
+        "answerable_count": 17,
+        "multi_evidence_count": 5,
+        "multi_all_evidence": 0.4
+      },
+      "answers": {
+        "faithfulness": 1.0,
+        "correctness": 0.3,
+        "false_answer_rate": 0.6666666666666666,
+        "false_abstention_rate": 0.0,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 2,
+          "false_abstentions": 0,
+          "scored_correctness": 20,
+          "correct_answers": 6,
+          "supported_claims": 19,
+          "reviewed_claims": 19
+        }
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "test-01",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-02",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-03",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-04",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-05",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-06",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-07",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 2,
+      "issues": []
+    },
+    {
+      "id": "test-08",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-09",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-10",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-11",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 4,
+      "issues": []
+    },
+    {
+      "id": "test-12",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 5,
+      "issues": []
+    },
+    {
+      "id": "test-13",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 4,
+      "issues": []
+    },
+    {
+      "id": "test-14",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 4,
+      "issues": []
+    },
+    {
+      "id": "test-15",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-16",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-17",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-18",
+      "retriever": "bm25",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 2,
+      "issues": []
+    },
+    {
+      "id": "test-19",
+      "retriever": "bm25",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-20",
+      "retriever": "bm25",
+      "answerable": false,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-01",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-02",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-03",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-04",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-05",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-06",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-07",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 2,
+      "issues": []
+    },
+    {
+      "id": "test-08",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-09",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-10",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-11",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-12",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 5,
+      "issues": []
+    },
+    {
+      "id": "test-13",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 4,
+      "issues": []
+    },
+    {
+      "id": "test-14",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-15",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-16",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 2,
+      "issues": []
+    },
+    {
+      "id": "test-17",
+      "retriever": "dense",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-18",
+      "retriever": "dense",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 2,
+      "issues": []
+    },
+    {
+      "id": "test-19",
+      "retriever": "dense",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-20",
+      "retriever": "dense",
+      "answerable": false,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    }
+  ]
+}

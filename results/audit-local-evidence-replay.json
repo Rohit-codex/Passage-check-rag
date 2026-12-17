@@ -1,0 +1,193 @@
+{
+  "evidence_check": "cited-literals-v1",
+  "before": {
+    "hybrid": {
+      "retrieval": {
+        "hit": 1,
+        "recall": 0.9375,
+        "all_evidence": 0.875,
+        "mrr": 0.7125,
+        "answerable_count": 8,
+        "multi_evidence_count": 2,
+        "multi_all_evidence": 0.5
+      },
+      "answers": {
+        "faithfulness": null,
+        "correctness": null,
+        "false_answer_rate": 0.75,
+        "false_abstention_rate": 0.125,
+        "counts": {
+          "answerable": 8,
+          "unanswerable": 4,
+          "false_answers": 3,
+          "false_abstentions": 1,
+          "scored_correctness": 0,
+          "correct_answers": 0,
+          "supported_claims": 0,
+          "reviewed_claims": 0
+        }
+      }
+    }
+  },
+  "after": {
+    "hybrid": {
+      "retrieval": {
+        "hit": 1,
+        "recall": 0.9375,
+        "all_evidence": 0.875,
+        "mrr": 0.7125,
+        "answerable_count": 8,
+        "multi_evidence_count": 2,
+        "multi_all_evidence": 0.5
+      },
+      "answers": {
+        "faithfulness": null,
+        "correctness": null,
+        "false_answer_rate": 0.0,
+        "false_abstention_rate": 0.375,
+        "counts": {
+          "answerable": 8,
+          "unanswerable": 4,
+          "false_answers": 0,
+          "false_abstentions": 3,
+          "scored_correctness": 0,
+          "correct_answers": 0,
+          "supported_claims": 0,
+          "reviewed_claims": 0
+        }
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "audit-01",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "audit-02",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 3,
+      "issues": [
+        "missing cited identifier string"
+      ]
+    },
+    {
+      "id": "audit-03",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "audit-04",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "audit-05",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "audit-06",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 4,
+      "issues": [
+        "missing cited identifier http.HTTPStatus"
+      ]
+    },
+    {
+      "id": "audit-07",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "audit-08",
+      "retriever": "hybrid",
+      "answerable": true,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "audit-09",
+      "retriever": "hybrid",
+      "answerable": false,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 1,
+      "issues": [
+        "missing cited value 30 seconds"
+      ]
+    },
+    {
+      "id": "audit-10",
+      "retriever": "hybrid",
+      "answerable": false,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 1,
+      "issues": [
+        "missing cited value 2"
+      ]
+    },
+    {
+      "id": "audit-11",
+      "retriever": "hybrid",
+      "answerable": false,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 1,
+      "issues": [
+        "missing cited value 1000 milliseconds"
+      ]
+    },
+    {
+      "id": "audit-12",
+      "retriever": "hybrid",
+      "answerable": false,
+      "original_correct": null,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# What failed and why
+
+The experiment compared BM25 and MiniLM on 20 fixed questions over 25 FastAPI tutorials. Both retrievers indexed the same 337 chunks and passed their top five passages to the same extractive answerer. Seventeen questions had gold evidence and three asked for details absent from the snapshot.
+
+**MiniLM found supporting evidence more often, but evidence completeness stayed flat.** BM25 hit 10/17 answerable questions and MiniLM hit 11/17. Both averaged 58.8% evidence recall and retrieved all the required passages on only 2/5 multi-passage questions. On `test-16`, which asks whether a caller may omit a required path parameter or a query flag defaulting to `None`, MiniLM found one of two gold passages. Hit@5 gives it credit, while all-evidence@5 correctly shows the context was incomplete. BM25 missed both annotated passages.
+
+**Good retrieval could still yield an incomplete or irrelevant answer.** On `test-04`, MiniLM ranked the gold passage first for a question about raising `HTTPException` inside a helper. The extractive answerer selected a different sentence about registering a Starlette exception handler. The quote is supported by its citation, but it fails to answer what happens when the helper raises the exception. On `test-11`, MiniLM found and quoted the `:path` converter for a filename containing slashes, while BM25 quoted unrelated query-parameter guidance. [Per-question output](results/held-out.json)
+
+**Literal gold matching has a chunking ceiling.** On `test-09`, the annotated quote crosses a chunk boundary for this configuration. MiniLM retrieved the excerpt about spooled files, but no indexed chunk contains the entire annotated quote, so both rankers score a miss. The returned excerpt also leaves out the requested choice of `UploadFile`. Report that as both a boundary issue and an incomplete answer. A follow-up would test increased overlap or shorter, independently labeled evidence spans on the tuning split.
+
+**The baseline guessed when it should have abstained.** Both rankers led to answers on two of the three corpus-unanswerable questions. On `test-19`, the question asks for the exact spool threshold in bytes. MiniLM returned a quote about spooling, and BM25 quoted a section about lists of uploaded files. Neither citation establishes the requested number. Word overlap is a poor proxy for answerability.
+
+**Citation support did not guarantee correctness.** The Codex-assisted review found all 19 emitted excerpts per retriever supported by their citations, as expected for an extractor that copies text directly. It judged only 4/20 BM25 outputs and 6/20 MiniLM outputs correct, including correct abstentions. The low correctness scores expose the gap between copying evidence and answering the question.
+
+These results describe a small, AI-authored benchmark and an extractive answerer. One answerable question changes Hit@5 by about six percentage points. A useful next experiment is to hold retrieval fixed, run the grounded generator, and have another person review answers and cited claims against the same rubric.

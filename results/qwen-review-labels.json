@@ -1,0 +1,187 @@
+{
+  "report_sha256": "0b77d61b271a7b3006e2bb698889a8c2ed8d4727b8ef7ec777e2b98547795c88",
+  "labels": [
+    {
+      "id": "test-01",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Correct parsed type. Citation ranks 1 and 3 support it. Other cited passages are redundant or unrelated."
+    },
+    {
+      "id": "test-02",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The model cites the rank-one HTTP 204 passage directly. The extractive baseline had the same evidence and omitted the status code."
+    },
+    {
+      "id": "test-03",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "The question asks for the deprecated decorator option. The cited material does not establish that GET is the operation deprecated in the example."
+    },
+    {
+      "id": "test-04",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "The source recommends Starlette's exception type when registering a custom handler. It does not require a custom handler whenever a helper raises HTTPException or support that prescription in this case."
+    },
+    {
+      "id": "test-05",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "Cited rank 5 covers custom validation and does not establish the legacy syntax. The answer omits where the default goes with Annotated."
+    },
+    {
+      "id": "test-06",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The default reuse behavior is supported. The answer omits the use_cache=False override."
+    },
+    {
+      "id": "test-07",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Citation rank 1 fully supports the distinction. The full citation list is broader than necessary."
+    },
+    {
+      "id": "test-08",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Citation ranks 1 and 2 explicitly identify the Python list. The extractive baseline omitted that type."
+    },
+    {
+      "id": "test-09",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "The cited passage describes spooling in the UploadFile section. The required type and behavior are given even though the annotated span was only partly retrieved."
+    },
+    {
+      "id": "test-10",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "Public and private route names in the cited text concern dependency permissions. The answer repeats the desired outcome and omits the response model."
+    },
+    {
+      "id": "test-11",
+      "retriever": "bm25",
+      "claim_supported": [
+        false,
+        false
+      ],
+      "correct": false,
+      "note": "Neither cited rank supports the proposed query constraints. The question needs the path converter."
+    },
+    {
+      "id": "test-12",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "The model abstains even though rank 1 documents short=on as True. The extractive baseline answered correctly on this evidence."
+    },
+    {
+      "id": "test-13",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Cited ranks 1 and 2 document both callable forms for background tasks."
+    },
+    {
+      "id": "test-14",
+      "retriever": "bm25",
+      "claim_supported": [
+        false,
+        false
+      ],
+      "correct": false,
+      "note": "The first claim conflates URL params with form fields, although data is the correct HTTPX argument. The second claim conflates using JSON instead with parsing the same form body as JSON."
+    },
+    {
+      "id": "test-15",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Partially correct. The cited text supports jsonable_encoder, but the answer omits why the model cannot be sent directly and how it serializes the model and datetime."
+    },
+    {
+      "id": "test-16",
+      "retriever": "bm25",
+      "claim_supported": [
+        null
+      ],
+      "correct": false,
+      "note": "The output repeats the input question without a factual claim. The echoed question is excluded from the faithfulness denominator."
+    },
+    {
+      "id": "test-17",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "Cited rank 5 discusses HTTP response status codes, not invalid union types. The answer omits the request-versus-response validation distinction."
+    },
+    {
+      "id": "test-18",
+      "retriever": "bm25",
+      "claim_supported": [
+        false,
+        false,
+        false
+      ],
+      "correct": false,
+      "note": "The cited testing passage specifies no timeout. All three claim slots repeat the same unsupported figure of 10 seconds."
+    },
+    {
+      "id": "test-19",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "The spooling threshold behavior is cited. The corpus supplies no byte count and the model should have abstained."
+    },
+    {
+      "id": "test-20",
+      "retriever": "bm25",
+      "claim_supported": [
+        false
+      ],
+      "correct": false,
+      "note": "The cited passage describes an in-memory spooling threshold. It does not establish a maximum upload size or a reverse-proxy directive."
+    }
+  ]
+}

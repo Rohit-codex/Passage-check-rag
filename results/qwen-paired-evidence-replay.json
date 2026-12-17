@@ -1,0 +1,270 @@
+{
+  "evidence_check": "cited-literals-v1",
+  "before": {
+    "bm25": {
+      "retrieval": {
+        "hit": 0.5882352941176471,
+        "recall": 0.5882352941176471,
+        "all_evidence": 0.5882352941176471,
+        "mrr": 0.4362745098039216,
+        "answerable_count": 17,
+        "multi_evidence_count": 5,
+        "multi_all_evidence": 0.4
+      },
+      "answers": {
+        "faithfulness": 0.4090909090909091,
+        "correctness": 0.3,
+        "false_answer_rate": 1.0,
+        "false_abstention_rate": 0.058823529411764705,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 3,
+          "false_abstentions": 1,
+          "scored_correctness": 20,
+          "correct_answers": 6,
+          "supported_claims": 9,
+          "reviewed_claims": 22
+        }
+      }
+    }
+  },
+  "after": {
+    "bm25": {
+      "retrieval": {
+        "hit": 0.5882352941176471,
+        "recall": 0.5882352941176471,
+        "all_evidence": 0.5882352941176471,
+        "mrr": 0.4362745098039216,
+        "answerable_count": 17,
+        "multi_evidence_count": 5,
+        "multi_all_evidence": 0.4
+      },
+      "answers": {
+        "faithfulness": 0.5294117647058824,
+        "correctness": 0.35,
+        "false_answer_rate": 0.6666666666666666,
+        "false_abstention_rate": 0.11764705882352941,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 2,
+          "false_abstentions": 2,
+          "scored_correctness": 20,
+          "correct_answers": 7,
+          "supported_claims": 9,
+          "reviewed_claims": 17
+        }
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "test-01",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-02",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-03",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-04",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-05",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-06",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-07",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 2,
+      "issues": []
+    },
+    {
+      "id": "test-08",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-09",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-10",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-11",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 4,
+      "issues": [
+        "missing cited identifier min_length",
+        "missing cited identifier pattern",
+        "missing cited identifier q",
+        "missing cited value 3"
+      ]
+    },
+    {
+      "id": "test-12",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-13",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": true,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-14",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 3,
+      "issues": []
+    },
+    {
+      "id": "test-15",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    },
+    {
+      "id": "test-16",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-17",
+      "retriever": "bm25",
+      "answerable": true,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-18",
+      "retriever": "bm25",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "withheld",
+      "checked_details": 3,
+      "issues": [
+        "missing cited value 10 seconds"
+      ]
+    },
+    {
+      "id": "test-19",
+      "retriever": "bm25",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "unchecked",
+      "checked_details": 0,
+      "issues": []
+    },
+    {
+      "id": "test-20",
+      "retriever": "bm25",
+      "answerable": false,
+      "original_correct": false,
+      "version": "cited-literals-v1",
+      "status": "matched",
+      "checked_details": 1,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,1532 @@
+{
+  "settings": {
+    "split": "test",
+    "retrievers": [
+      "bm25"
+    ],
+    "generator": "evidence-extractive",
+    "chunk_size": 100,
+    "overlap": 35,
+    "top_k": 5,
+    "source_commit": "628c34e0cae200564d191c95d7edea78c88c4b5e",
+    "questions_file": "data/offline-direct-test.jsonl",
+    "questions_sha256": "97f12959a20ddda1ad2eafb4cba5eb0838f04dfdcb675ba60eb873afc15df5ca",
+    "dense_model": null,
+    "guide_records": null,
+    "context_words_per_side": 0,
+    "topic_context_words_per_side": 0,
+    "gemini_model": null,
+    "local_model": null,
+    "direct_prompt": false,
+    "evidence_check": "cited-literals-v1",
+    "documents": 25,
+    "chunks": 337,
+    "questions": 20
+  },
+  "summary": {
+    "bm25": {
+      "retrieval": {
+        "hit": 0.9411764705882353,
+        "recall": 0.9411764705882353,
+        "all_evidence": 0.9411764705882353,
+        "mrr": 0.796078431372549,
+        "answerable_count": 17,
+        "multi_evidence_count": 4,
+        "multi_all_evidence": 1
+      },
+      "answers": {
+        "faithfulness": null,
+        "correctness": null,
+        "false_answer_rate": 0.0,
+        "false_abstention_rate": 0.47058823529411764,
+        "counts": {
+          "answerable": 17,
+          "unanswerable": 3,
+          "false_answers": 0,
+          "false_abstentions": 8,
+          "scored_correctness": 0,
+          "correct_answers": 0,
+          "supported_claims": 0,
+          "reviewed_claims": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "offline-direct-01",
+      "retriever": "bm25",
+      "question": "If the same query key appears twice in the URL, how can the handler receive both values?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "Declare a list-valued parameter with Query explicitly. FastAPI then receives the repeated values as a Python list.",
+      "gold": [
+        {
+          "doc_id": "query-params-str-validations",
+          "quote": "When you define a query parameter explicitly with `Query` you can also declare it to receive a list of values, or said in another way, to receive multiple values."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "query-params-str-validations",
+          "start": 9339,
+          "end": 10046,
+          "text": "can declare that `None` is a valid type but simply do not declare a default value: {* ../../docs_src/query_params_str_validations/tutorial006c_an_py310.py hl[9] *} ## Query parameter list / multiple values When you define a query parameter explicitly with `Query` you can also declare it to receive a list of values, or said in another way, to receive multiple values. For example, to declare a query parameter `q` that can appear multiple times in the URL, you can write: {* ../../docs_src/query_params_str_validations/tutorial011_an_py310.py hl[9] *} Then, with a URL like: ``` http://localhost:8000/items/?q=foo&q=bar ``` you would receive the multiple `q` *query parameters'* values (`foo` and `bar`) in",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "handling-errors",
+          "start": 7818,
+          "end": 8509,
+          "text": "you can keep raising **FastAPI**'s `HTTPException` as normally in your code. But when you register an exception handler, you should register it for Starlette's `HTTPException`. This way, if any part of Starlette's internal code, or a Starlette extension or plug-in, raises a Starlette `HTTPException`, your handler will be able to catch and handle it. In this example, to be able to have both `HTTPException`s in the same code, Starlette's exceptions is renamed to `StarletteHTTPException`: ```Python from starlette.exceptions import HTTPException as StarletteHTTPException ``` ### Reuse **FastAPI**'s exception handlers If you want to use the exception along with the same default exception",
+          "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "body-nested-models",
+          "start": 4302,
+          "end": 4894,
+          "text": "Foo live\" }, { \"url\": \"http://example.com/dave.jpg\", \"name\": \"The Baz\" } ] } ``` /// info Notice how the `images` key now has a list of image objects. /// ## Deeply nested models You can define arbitrarily deeply nested models: {* ../../docs_src/body_nested_models/tutorial007_py310.py hl[7,12,18,21,25] *} /// info Notice how `Offer` has a list of `Item`s, which in turn have an optional list of `Image`s /// ## Bodies of pure lists If the top level value of the JSON body you expect is a JSON `array` (a Python `list`), you can declare the type in the parameter of the function, the same as",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "query-params-str-validations",
+          "start": 9759,
+          "end": 10407,
+          "text": "can appear multiple times in the URL, you can write: {* ../../docs_src/query_params_str_validations/tutorial011_an_py310.py hl[9] *} Then, with a URL like: ``` http://localhost:8000/items/?q=foo&q=bar ``` you would receive the multiple `q` *query parameters'* values (`foo` and `bar`) in a Python `list` inside your *path operation function*, in the *function parameter* `q`. So, the response to that URL would be: ```JSON { \"q\": [ \"foo\", \"bar\" ] } ``` /// tip To declare a query parameter with a type of `list`, like in the example above, you need to explicitly use `Query`, otherwise it would be interpreted as a request body. /// The interactive",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "testing",
+          "start": 4314,
+          "end": 4815,
+          "text": "need the client to pass information in the request and you don't know how to, you can search (Google) how to do it in `httpx`, or even how to do it with `requests`, as HTTPX's design is based on Requests' design. Then you just do the same in your tests. E.g.: * To pass a *path* or *query* parameter, add it to the URL itself. * To pass a JSON body, pass a Python object (e.g. a `dict`) to the parameter `json`. * If you need to send *Form Data* instead of JSON, use the `data` parameter instead. * To",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-02",
+      "retriever": "bm25",
+      "question": "Will FastAPI check the type of each query value if I annotate the collection as bare list?",
+      "type": "paraphrase",
+      "answerable": true,
+      "reference_answer": "No. A bare list does not check its contents. An annotation such as list[int] validates and documents the element type.",
+      "gold": [
+        {
+          "doc_id": "query-params-str-validations",
+          "quote": "Keep in mind that in this case, FastAPI won't check the contents of the list. For example, `list[int]` would check (and document) that the contents of the list are integers. But `list` alone wouldn't."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "query-params-str-validations",
+          "start": 15042,
+          "end": 15710,
+          "text": "can take a tuple, and it will check each value in the tuple: {* ../../docs_src/query_params_str_validations/tutorial015_an_py310.py ln[16:19] hl[17] *} #### A Random Item With `data.items()` we get an <abbr title=\"Something we can iterate on with a for loop, like a list, set, etc.\">iterable object</abbr> with tuples containing the key and value for each dictionary item. We convert this iterable object into a proper `list` with `list(data.items())`. Then with `random.choice()` we can get a **random value** from the list, so, we get a tuple with `(id, name)`. It will be something like `(\"imdb-tt0371724\", \"The Hitchhiker's Guide to the Galaxy\")`. Then we **assign",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "query-params-str-validations",
+          "start": 10642,
+          "end": 11333,
+          "text": "none are provided: {* ../../docs_src/query_params_str_validations/tutorial012_an_py39.py hl[9] *} If you go to: ``` http://localhost:8000/items/ ``` the default of `q` will be: `[\"foo\", \"bar\"]` and your response will be: ```JSON { \"q\": [ \"foo\", \"bar\" ] } ``` #### Using just `list` You can also use `list` directly instead of `list[str]`: {* ../../docs_src/query_params_str_validations/tutorial013_an_py39.py hl[9] *} /// note Keep in mind that in this case, FastAPI won't check the contents of the list. For example, `list[int]` would check (and document) that the contents of the list are integers. But `list` alone wouldn't. /// ## Declare more metadata You can add more information about",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "body",
+          "start": 5279,
+          "end": 5868,
+          "text": "body + path + query parameters You can also declare **body**, **path** and **query** parameters, all at the same time. **FastAPI** will recognize each of them and take the data from the correct place. {* ../../docs_src/body/tutorial004_py310.py hl[16] *} The function parameters will be recognized as follows: * If the parameter is also declared in the **path**, it will be used as a path parameter. * If the parameter is of a **singular type** (like `int`, `float`, `str`, `bool`, etc) it will be interpreted as a **query** parameter. * If the parameter is declared to be of the type of a",
+          "url": "https://fastapi.tiangolo.com/tutorial/body/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "query-params-str-validations",
+          "start": 3350,
+          "end": 4019,
+          "text": "FastAPI (before <abbr title=\"before 2023-03\">0.95.0</abbr>) required you to use `Query` as the default value of your parameter, instead of putting it in `Annotated`, there's a high chance that you will see code using it around, so I'll explain it to you. /// tip For new code and whenever possible, use `Annotated` as explained above. There are multiple advantages (explained below) and no disadvantages. 🍰 /// This is how you would use `Query()` as the default value of your function parameter, setting the parameter `max_length` to 50: {* ../../docs_src/query_params_str_validations/tutorial002_py310.py hl[7] *} As in this case (without using `Annotated`) we have to",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "query-params-str-validations",
+          "start": 10212,
+          "end": 10896,
+          "text": "/// tip To declare a query parameter with a type of `list`, like in the example above, you need to explicitly use `Query`, otherwise it would be interpreted as a request body. /// The interactive API docs will update accordingly, to allow multiple values: <img src=\"/img/tutorial/query-params-str-validations/image02.png\"> ### Query parameter list / multiple values with defaults You can also define a default `list` of values if none are provided: {* ../../docs_src/query_params_str_validations/tutorial012_an_py39.py hl[9] *} If you go to: ``` http://localhost:8000/items/ ``` the default of `q` will be: `[\"foo\", \"bar\"]` and your response will be: ```JSON { \"q\": [ \"foo\", \"bar\" ] }",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 0.5
+      },
+      "answer": "/// tip To declare a query parameter with a type of `list`, like in the example above, you need to explicitly use `Query`, otherwise it would be interpreted as a request body. [5]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "/// tip To declare a query parameter with a type of `list`, like in the example above, you need to explicitly use `Query`, otherwise it would be interpreted as a request body.",
+          "citations": [
+            5
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "matched",
+        "checked_details": 2,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-03",
+      "retriever": "bm25",
+      "question": "How do I mark a query option obsolete in the API docs while keeping it available to existing clients?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "Pass deprecated=True to Query.",
+      "gold": [
+        {
+          "doc_id": "query-params-str-validations",
+          "quote": "Then pass the parameter `deprecated=True` to `Query`:"
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "query-params-str-validations",
+          "start": 12500,
+          "end": 13303,
+          "text": "a while because there are clients using it, but you want the docs to clearly show it as <abbr title=\"obsolete, recommended not to use it\">deprecated</abbr>. Then pass the parameter `deprecated=True` to `Query`: {* ../../docs_src/query_params_str_validations/tutorial010_an_py310.py hl[19] *} The docs will show it like this: <img src=\"/img/tutorial/query-params-str-validations/image01.png\"> ## Exclude parameters from OpenAPI To exclude a query parameter from the generated OpenAPI schema (and thus, from the automatic documentation systems), set the parameter `include_in_schema` of `Query` to `False`: {* ../../docs_src/query_params_str_validations/tutorial014_an_py310.py hl[10] *} ## Custom Validation There could be cases where you need to do some **custom validation** that can't be done with the",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "query-params-str-validations",
+          "start": 12071,
+          "end": 12788,
+          "text": "``` But `item-query` is not a valid Python variable name. The closest would be `item_query`. But you still need it to be exactly `item-query`... Then you can declare an `alias`, and that alias is what will be used to find the parameter value: {* ../../docs_src/query_params_str_validations/tutorial009_an_py310.py hl[9] *} ## Deprecating parameters Now let's say you don't like this parameter anymore. You have to leave it there a while because there are clients using it, but you want the docs to clearly show it as <abbr title=\"obsolete, recommended not to use it\">deprecated</abbr>. Then pass the parameter `deprecated=True` to `Query`: {* ../../docs_src/query_params_str_validations/tutorial010_an_py310.py hl[19]",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "query-params-str-validations",
+          "start": 8935,
+          "end": 9594,
+          "text": "None ``` //// So, when you need to declare a value as required while using `Query`, you can simply not declare a default value: {* ../../docs_src/query_params_str_validations/tutorial006_an_py39.py hl[9] *} ### Required, can be `None` You can declare that a parameter can accept `None`, but that it's still required. This would force clients to send a value, even if the value is `None`. To do that, you can declare that `None` is a valid type but simply do not declare a default value: {* ../../docs_src/query_params_str_validations/tutorial006c_an_py310.py hl[9] *} ## Query parameter list / multiple values When you define a query parameter explicitly with",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "path-operation-configuration",
+          "start": 2963,
+          "end": 3847,
+          "text": "check OpenAPI specifies that each *path operation* requires a response description. So, if you don't provide one, **FastAPI** will automatically generate one of \"Successful response\". /// <img src=\"/img/tutorial/path-operation-configuration/image03.png\"> ## Deprecate a *path operation* If you need to mark a *path operation* as <abbr title=\"obsolete, recommended not to use it\">deprecated</abbr>, but without removing it, pass the parameter `deprecated`: {* ../../docs_src/path_operation_configuration/tutorial006.py hl[16] *} It will be clearly marked as deprecated in the interactive docs: <img src=\"/img/tutorial/path-operation-configuration/image04.png\"> Check how deprecated and non-deprecated *path operations* look like: <img src=\"/img/tutorial/path-operation-configuration/image05.png\"> ## Recap You can configure and add metadata for your *path operations* easily by passing",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "query-params-str-validations",
+          "start": 14153,
+          "end": 14833,
+          "text": "movies\">IMDB</abbr> movie URL ID: {* ../../docs_src/query_params_str_validations/tutorial015_an_py310.py hl[5,16:19,24] *} /// info This is available with Pydantic version 2 or above. 😎 /// /// tip If you need to do any type of validation that requires communicating with any **external component**, like a database or another API, you should instead use **FastAPI Dependencies**, you will learn about them later. These custom validators are for things that can be checked with **only** the **same data** provided in the request. /// ### Understand that Code The important point is just using **`AfterValidator` with a function inside `Annotated`**. Feel free to skip this part. 🤸",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-04",
+      "retriever": "bm25",
+      "question": "I received a ModelName enum member in my route. How do I read its underlying string in Python?",
+      "type": "paraphrase",
+      "answerable": true,
+      "reference_answer": "Use the enum member's value attribute, such as model_name.value.",
+      "gold": [
+        {
+          "doc_id": "path-params",
+          "quote": "You can get the actual value (a `str` in this case) using `model_name.value`, or in general, `your_enum_member.value`:"
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "path-params",
+          "start": 5865,
+          "end": 6647,
+          "text": "the enum class you created (`ModelName`): {* ../../docs_src/path_params/tutorial005.py hl[16] *} ### Check the docs Because the available values for the *path parameter* are predefined, the interactive docs can show them nicely: <img src=\"/img/tutorial/path-params/image03.png\"> ### Working with Python *enumerations* The value of the *path parameter* will be an *enumeration member*. #### Compare *enumeration members* You can compare it with the *enumeration member* in your created enum `ModelName`: {* ../../docs_src/path_params/tutorial005.py hl[17] *} #### Get the *enumeration value* You can get the actual value (a `str` in this case) using `model_name.value`, or in general, `your_enum_member.value`: {* ../../docs_src/path_params/tutorial005.py hl[20] *} /// tip You could",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "path-params",
+          "start": 6355,
+          "end": 7097,
+          "text": "`ModelName`: {* ../../docs_src/path_params/tutorial005.py hl[17] *} #### Get the *enumeration value* You can get the actual value (a `str` in this case) using `model_name.value`, or in general, `your_enum_member.value`: {* ../../docs_src/path_params/tutorial005.py hl[20] *} /// tip You could also access the value `\"lenet\"` with `ModelName.lenet.value`. /// #### Return *enumeration members* You can return *enum members* from your *path operation*, even nested in a JSON body (e.g. a `dict`). They will be converted to their corresponding values (strings in this case) before returning them to the client: {* ../../docs_src/path_params/tutorial005.py hl[18,21,23] *} In your client you will get a JSON response like: ```JSON { \"model_name\":",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "path-params",
+          "start": 4921,
+          "end": 5646,
+          "text": "parameter* values to be predefined, you can use a standard Python <abbr title=\"Enumeration\">`Enum`</abbr>. ### Create an `Enum` class Import `Enum` and create a sub-class that inherits from `str` and from `Enum`. By inheriting from `str` the API docs will be able to know that the values must be of type `string` and will be able to render correctly. Then create class attributes with fixed values, which will be the available valid values: {* ../../docs_src/path_params/tutorial005.py hl[1,6:9] *} /// info <a href=\"https://docs.python.org/3/library/enum.html\" class=\"external-link\" target=\"_blank\">Enumerations (or enums) are available in Python</a> since version 3.4. /// /// tip If you are wondering, \"AlexNet\", \"ResNet\",",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "body",
+          "start": 2023,
+          "end": 2604,
+          "text": "the same way you declared path and query parameters: {* ../../docs_src/body/tutorial001_py310.py hl[16] *} ...and declare its type as the model you created, `Item`. ## Results With just that Python type declaration, **FastAPI** will: * Read the body of the request as JSON. * Convert the corresponding types (if needed). * Validate the data. * If the data is invalid, it will return a nice and clear error, indicating exactly where and what was the incorrect data. * Give you the received data in the parameter `item`. * As you declared it in the function to be of type `Item`, you",
+          "url": "https://fastapi.tiangolo.com/tutorial/body/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "path-params",
+          "start": 5320,
+          "end": 6155,
+          "text": "which will be the available valid values: {* ../../docs_src/path_params/tutorial005.py hl[1,6:9] *} /// info <a href=\"https://docs.python.org/3/library/enum.html\" class=\"external-link\" target=\"_blank\">Enumerations (or enums) are available in Python</a> since version 3.4. /// /// tip If you are wondering, \"AlexNet\", \"ResNet\", and \"LeNet\" are just names of Machine Learning <abbr title=\"Technically, Deep Learning model architectures\">models</abbr>. /// ### Declare a *path parameter* Then create a *path parameter* with a type annotation using the enum class you created (`ModelName`): {* ../../docs_src/path_params/tutorial005.py hl[16] *} ### Check the docs Because the available values for the *path parameter* are predefined, the interactive docs can show them nicely: <img src=\"/img/tutorial/path-params/image03.png\"> ### Working",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-05",
+      "retriever": "bm25",
+      "question": "Can a path parameter that captures a file path include a leading slash, and what URL form preserves it?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "Yes. Put a double slash between the route prefix and the absolute file path, e.g. /files//home/johndoe/myfile.txt.",
+      "gold": [
+        {
+          "doc_id": "path-params",
+          "quote": "In that case, the URL would be: `/files//home/johndoe/myfile.txt`, with a double slash (`//`) between `files` and `home`."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "path-params",
+          "start": 7715,
+          "end": 8378,
+          "text": "would still work, although not adding any documentation telling that the parameter should contain a path. ### Path convertor Using an option directly from Starlette you can declare a *path parameter* containing a *path* using a URL like: ``` /files/{file_path:path} ``` In this case, the name of the parameter is `file_path`, and the last part, `:path`, tells it that the parameter should match any *path*. So, you can use it with: {* ../../docs_src/path_params/tutorial004.py hl[6] *} /// tip You could need the parameter to contain `/home/johndoe/myfile.txt`, with a leading slash (`/`). In that case, the URL would be: `/files//home/johndoe/myfile.txt`, with a",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "path-params",
+          "start": 8122,
+          "end": 8816,
+          "text": "So, you can use it with: {* ../../docs_src/path_params/tutorial004.py hl[6] *} /// tip You could need the parameter to contain `/home/johndoe/myfile.txt`, with a leading slash (`/`). In that case, the URL would be: `/files//home/johndoe/myfile.txt`, with a double slash (`//`) between `files` and `home`. /// ## Recap With **FastAPI**, by using short, intuitive and standard Python type declarations, you get: * Editor support: error checks, autocompletion, etc. * Data \"<abbr title=\"converting the string that comes from an HTTP request into Python data\">parsing</abbr>\" * Data validation * API annotation and automatic documentation And you only have to declare them once. That's probably the",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "request-files",
+          "start": 4702,
+          "end": 5428,
+          "text": "different from JSON. **FastAPI** will make sure to read that data from the right place instead of JSON. /// note | Technical Details Data from forms is normally encoded using the \"media type\" `application/x-www-form-urlencoded` when it doesn't include files. But when the form includes files, it is encoded as `multipart/form-data`. If you use `File`, **FastAPI** will know it has to get the files from the correct part of the body. If you want to read more about these encodings and form fields, head to the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST\" class=\"external-link\" target=\"_blank\"><abbr title=\"Mozilla Developer Network\">MDN</abbr> web docs for <code>POST</code></a>. /// /// warning You",
+          "url": "https://fastapi.tiangolo.com/tutorial/request-files/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "request-files",
+          "start": 533,
+          "end": 1227,
+          "text": "and `UploadFile` from `fastapi`: {* ../../docs_src/request_files/tutorial001_an_py39.py hl[3] *} ## Define `File` Parameters Create file parameters the same way you would for `Body` or `Form`: {* ../../docs_src/request_files/tutorial001_an_py39.py hl[9] *} /// info `File` is a class that inherits directly from `Form`. But remember that when you import `Query`, `Path`, `File` and others from `fastapi`, those are actually functions that return special classes. /// /// tip To declare File bodies, you need to use `File`, because otherwise the parameters would be interpreted as query parameters or body (JSON) parameters. /// The files will be uploaded as \"form data\". If you declare the type",
+          "url": "https://fastapi.tiangolo.com/tutorial/request-files/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "request-files",
+          "start": 5109,
+          "end": 5827,
+          "text": "correct part of the body. If you want to read more about these encodings and form fields, head to the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST\" class=\"external-link\" target=\"_blank\"><abbr title=\"Mozilla Developer Network\">MDN</abbr> web docs for <code>POST</code></a>. /// /// warning You can declare multiple `File` and `Form` parameters in a *path operation*, but you can't also declare `Body` fields that you expect to receive as JSON, as the request will have the body encoded using `multipart/form-data` instead of `application/json`. This is not a limitation of **FastAPI**, it's part of the HTTP protocol. /// ## Optional File Upload You can make a file optional by using standard",
+          "url": "https://fastapi.tiangolo.com/tutorial/request-files/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 0.5
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-06",
+      "retriever": "bm25",
+      "question": "In the tutorial, what category of HTTP status codes does the range 400 to 499 represent?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "Client error responses.",
+      "gold": [
+        {
+          "doc_id": "response-status-code",
+          "quote": "* **`400 - 499`** are for \"Client error\" responses."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "handling-errors",
+          "start": 348,
+          "end": 897,
+          "text": "to that resource. * The item the client was trying to access doesn't exist. * etc. In these cases, you would normally return an **HTTP status code** in the range of **400** (from 400 to 499). This is similar to the 200 HTTP status codes (from 200 to 299). Those \"200\" status codes mean that somehow there was a \"success\" in the request. The status codes in the 400 range mean that there was an error from the client. Remember all those **\"404 Not Found\"** errors (and jokes)? ## Use `HTTPException` To return HTTP responses with errors to the client",
+          "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "response-status-code",
+          "start": 932,
+          "end": 1520,
+          "text": "<img src=\"/img/tutorial/response-status-code/image01.png\"> /// note Some response codes (see the next section) indicate that the response does not have a body. FastAPI knows this, and will produce OpenAPI docs that state there is no response body. /// ## About HTTP status codes /// note If you already know what HTTP status codes are, skip to the next section. /// In HTTP, you send a numeric status code of 3 digits as part of the response. These status codes have a name associated to recognize them, but the important part is the number. In short: * `100 - 199` are for \"Information\".",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-status-code",
+          "start": 2398,
+          "end": 3118,
+          "text": "can just use `400`. * `500 - 599` are for server errors. You almost never use them directly. When something goes wrong at some part in your application code, or server, it will automatically return one of these status codes. /// tip To know more about each status code and which code is for what, check the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Status\" class=\"external-link\" target=\"_blank\"><abbr title=\"Mozilla Developer Network\">MDN</abbr> documentation about HTTP status codes</a>. /// ## Shortcut to remember the names Let's see the previous example again: {* ../../docs_src/response_status_code/tutorial001.py hl[6] *} `201` is the status code for \"Created\". But you don't have to memorize what",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "response-status-code",
+          "start": 436,
+          "end": 1179,
+          "text": "of your *path operation function*, like all the parameters and body. /// The `status_code` parameter receives a number with the HTTP status code. /// info `status_code` can alternatively also receive an `IntEnum`, such as Python's <a href=\"https://docs.python.org/3/library/http.html#http.HTTPStatus\" class=\"external-link\" target=\"_blank\">`http.HTTPStatus`</a>. /// It will: * Return that status code in the response. * Document it as such in the OpenAPI schema (and so, in the user interfaces): <img src=\"/img/tutorial/response-status-code/image01.png\"> /// note Some response codes (see the next section) indicate that the response does not have a body. FastAPI knows this, and will produce OpenAPI docs that state there is no response body.",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "response-status-code",
+          "start": 2041,
+          "end": 2595,
+          "text": "- 399`** are for \"Redirection\". Responses with these status codes may or may not have a body, except for `304`, \"Not Modified\", which must not have one. * **`400 - 499`** are for \"Client error\" responses. These are the second type you would probably use the most. * An example is `404`, for a \"Not Found\" response. * For generic errors from the client, you can just use `400`. * `500 - 599` are for server errors. You almost never use them directly. When something goes wrong at some part in your application code, or server, it will automatically return",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 0.2
+      },
+      "answer": "In these cases, you would normally return an **HTTP status code** in the range of **400** (from 400 to 499). [1]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "In these cases, you would normally return an **HTTP status code** in the range of **400** (from 400 to 499).",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "matched",
+        "checked_details": 2,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-07",
+      "retriever": "bm25",
+      "question": "Which HTTP status code does the response tutorial identify as Created?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "201.",
+      "gold": [
+        {
+          "doc_id": "response-status-code",
+          "quote": "`201` is the status code for \"Created\"."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "response-status-code",
+          "start": 436,
+          "end": 1179,
+          "text": "of your *path operation function*, like all the parameters and body. /// The `status_code` parameter receives a number with the HTTP status code. /// info `status_code` can alternatively also receive an `IntEnum`, such as Python's <a href=\"https://docs.python.org/3/library/http.html#http.HTTPStatus\" class=\"external-link\" target=\"_blank\">`http.HTTPStatus`</a>. /// It will: * Return that status code in the response. * Document it as such in the OpenAPI schema (and so, in the user interfaces): <img src=\"/img/tutorial/response-status-code/image01.png\"> /// note Some response codes (see the next section) indicate that the response does not have a body. FastAPI knows this, and will produce OpenAPI docs that state there is no response body.",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "response-status-code",
+          "start": 932,
+          "end": 1520,
+          "text": "<img src=\"/img/tutorial/response-status-code/image01.png\"> /// note Some response codes (see the next section) indicate that the response does not have a body. FastAPI knows this, and will produce OpenAPI docs that state there is no response body. /// ## About HTTP status codes /// note If you already know what HTTP status codes are, skip to the next section. /// In HTTP, you send a numeric status code of 3 digits as part of the response. These status codes have a name associated to recognize them, but the important part is the number. In short: * `100 - 199` are for \"Information\".",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-status-code",
+          "start": 2875,
+          "end": 3621,
+          "text": "about HTTP status codes</a>. /// ## Shortcut to remember the names Let's see the previous example again: {* ../../docs_src/response_status_code/tutorial001.py hl[6] *} `201` is the status code for \"Created\". But you don't have to memorize what each of these codes mean. You can use the convenience variables from `fastapi.status`. {* ../../docs_src/response_status_code/tutorial002.py hl[1,6] *} They are just a convenience, they hold the same number, but that way you can use the editor's autocomplete to find them: <img src=\"/img/tutorial/response-status-code/image02.png\"> /// note | Technical Details You could also use `from starlette import status`. **FastAPI** provides the same `starlette.status` as `fastapi.status` just as a convenience",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "response-status-code",
+          "start": 2398,
+          "end": 3118,
+          "text": "can just use `400`. * `500 - 599` are for server errors. You almost never use them directly. When something goes wrong at some part in your application code, or server, it will automatically return one of these status codes. /// tip To know more about each status code and which code is for what, check the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Status\" class=\"external-link\" target=\"_blank\"><abbr title=\"Mozilla Developer Network\">MDN</abbr> documentation about HTTP status codes</a>. /// ## Shortcut to remember the names Let's see the previous example again: {* ../../docs_src/response_status_code/tutorial001.py hl[6] *} `201` is the status code for \"Created\". But you don't have to memorize what",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "response-status-code",
+          "start": 1333,
+          "end": 1888,
+          "text": "code of 3 digits as part of the response. These status codes have a name associated to recognize them, but the important part is the number. In short: * `100 - 199` are for \"Information\". You rarely use them directly. Responses with these status codes cannot have a body. * **`200 - 299`** are for \"Successful\" responses. These are the ones you would use the most. * `200` is the default status code, which means everything was \"OK\". * Another example would be `201`, \"Created\". It is commonly used after creating a new record in the database. * A special",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 0.3333333333333333
+      },
+      "answer": "`201` is the status code for \"Created\". [3]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "`201` is the status code for \"Created\".",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "matched",
+        "checked_details": 1,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-08",
+      "retriever": "bm25",
+      "question": "My return annotation is RedirectResponse. Can FastAPI handle that type directly?",
+      "type": "paraphrase",
+      "answerable": true,
+      "reference_answer": "Yes. FastAPI handles it directly because RedirectResponse is a subclass of Response.",
+      "gold": [
+        {
+          "doc_id": "response-model",
+          "quote": "This will also work because `RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "response-model",
+          "start": 9103,
+          "end": 9779,
+          "text": "is handled automatically by FastAPI because the return type annotation is the class (or a subclass of) `Response`. And tools will also be happy because both `RedirectResponse` and `JSONResponse` are subclasses of `Response`, so the type annotation is correct. ### Annotate a Response Subclass You can also use a subclass of `Response` in the type annotation: {* ../../docs_src/response_model/tutorial003_03.py hl[8:9] *} This will also work because `RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case. ### Invalid Return Type Annotations But when you return some other arbitrary object that is not a valid Pydantic type (e.g.",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "response-model",
+          "start": 9552,
+          "end": 10168,
+          "text": "`RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case. ### Invalid Return Type Annotations But when you return some other arbitrary object that is not a valid Pydantic type (e.g. a database object) and you annotate it like that in the function, FastAPI will try to create a Pydantic response model from that type annotation, and will fail. The same would happen if you had something like a <abbr title='A union between multiple types means \"any of these types\".'>union</abbr> between different types where one or more of them are not valid Pydantic types, for example",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-model",
+          "start": 8621,
+          "end": 9334,
+          "text": "Annotations There might be cases where you return something that is not a valid Pydantic field and you annotate it in the function, only to get the support provided by tooling (the editor, mypy, etc). ### Return a Response Directly The most common case would be [returning a Response directly as explained later in the advanced docs](../advanced/response-directly.md){.internal-link target=_blank}. {* ../../docs_src/response_model/tutorial003_02.py hl[8,10:11] *} This simple case is handled automatically by FastAPI because the return type annotation is the class (or a subclass of) `Response`. And tools will also be happy because both `RedirectResponse` and `JSONResponse` are subclasses of `Response`, so the",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "background-tasks",
+          "start": 2954,
+          "end": 3690,
+          "text": "href=\"https://www.starlette.io/background/\" class=\"external-link\" target=\"_blank\">`starlette.background`</a>. It is imported/included directly into FastAPI so that you can import it from `fastapi` and avoid accidentally importing the alternative `BackgroundTask` (without the `s` at the end) from `starlette.background`. By only using `BackgroundTasks` (and not `BackgroundTask`), it's then possible to use it as a *path operation function* parameter and have **FastAPI** handle the rest for you, just like when using the `Request` object directly. It's still possible to use `BackgroundTask` alone in FastAPI, but you have to create the object in your code and return a Starlette `Response` including it. You can see more details in <a",
+          "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "body-nested-models",
+          "start": 842,
+          "end": 1454,
+          "text": "*} ### Declare a `list` with a type parameter To declare types that have type parameters (internal types), like `list`, `dict`, `tuple`: * If you are in a Python version lower than 3.9, import their equivalent version from the `typing` module * Pass the internal type(s) as \"type parameters\" using square brackets: `[` and `]` In Python 3.9 it would be: ```Python my_list: list[str] ``` In versions of Python before 3.9, it would be: ```Python from typing import List my_list: List[str] ``` That's all standard Python syntax for type declarations. Use that same standard syntax for model attributes with internal",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "This will also work because `RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case. [1]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "This will also work because `RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "matched",
+        "checked_details": 2,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-09",
+      "retriever": "bm25",
+      "question": "Why can an annotation combining Response and dict fail at startup when FastAPI treats it as a response model?",
+      "type": "paraphrase",
+      "answerable": true,
+      "reference_answer": "The union is not a valid Pydantic type and is not itself a single Response class or subclass.",
+      "gold": [
+        {
+          "doc_id": "response-model",
+          "quote": "this fails because the type annotation is not a Pydantic type and is not just a single `Response` class or subclass, it's a union (any of the two) between a `Response` and a `dict`."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "response-model",
+          "start": 9950,
+          "end": 10592,
+          "text": "would happen if you had something like a <abbr title='A union between multiple types means \"any of these types\".'>union</abbr> between different types where one or more of them are not valid Pydantic types, for example this would fail 💥: {* ../../docs_src/response_model/tutorial003_04_py310.py hl[8] *} ...this fails because the type annotation is not a Pydantic type and is not just a single `Response` class or subclass, it's a union (any of the two) between a `Response` and a `dict`. ### Disable Response Model Continuing from the example above, you might not want to have the default data validation, documentation, filtering, etc. that",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "response-model",
+          "start": 9552,
+          "end": 10168,
+          "text": "`RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case. ### Invalid Return Type Annotations But when you return some other arbitrary object that is not a valid Pydantic type (e.g. a database object) and you annotate it like that in the function, FastAPI will try to create a Pydantic response model from that type annotation, and will fail. The same would happen if you had something like a <abbr title='A union between multiple types means \"any of these types\".'>union</abbr> between different types where one or more of them are not valid Pydantic types, for example",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-model",
+          "start": 10379,
+          "end": 11022,
+          "text": "a union (any of the two) between a `Response` and a `dict`. ### Disable Response Model Continuing from the example above, you might not want to have the default data validation, documentation, filtering, etc. that is performed by FastAPI. But you might want to still keep the return type annotation in the function to get the support from tools like editors and type checkers (e.g. mypy). In this case, you can disable the response model generation by setting `response_model=None`: {* ../../docs_src/response_model/tutorial003_05_py310.py hl[7] *} This will make FastAPI skip the response model generation and that way you can have any return",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "response-model",
+          "start": 9103,
+          "end": 9779,
+          "text": "is handled automatically by FastAPI because the return type annotation is the class (or a subclass of) `Response`. And tools will also be happy because both `RedirectResponse` and `JSONResponse` are subclasses of `Response`, so the type annotation is correct. ### Annotate a Response Subclass You can also use a subclass of `Response` in the type annotation: {* ../../docs_src/response_model/tutorial003_03.py hl[8:9] *} This will also work because `RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case. ### Invalid Return Type Annotations But when you return some other arbitrary object that is not a valid Pydantic type (e.g.",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "response-model",
+          "start": 5448,
+          "end": 6047,
+          "text": "care of filtering out all the data that is not declared in the output model (using Pydantic). ### `response_model` or Return Type In this case, because the two models are different, if we annotated the function return type as `UserOut`, the editor and tools would complain that we are returning an invalid type, as those are different classes. That's why in this example we have to declare it in the `response_model` parameter. ...but continue reading below to see how to overcome that. ## Return Type and Data Filtering Let's continue from the previous example. We wanted to **annotate the function",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "...this fails because the type annotation is not a Pydantic type and is not just a single `Response` class or subclass, it's a union (any of the two) between a `Response` and a `dict`. [1]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "...this fails because the type annotation is not a Pydantic type and is not just a single `Response` class or subclass, it's a union (any of the two) between a `Response` and a `dict`.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "matched",
+        "checked_details": 2,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-10",
+      "retriever": "bm25",
+      "question": "What is the basic Python requirement for something to be usable as a FastAPI dependency?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "It must be callable.",
+      "gold": [
+        {
+          "doc_id": "classes-as-dependencies",
+          "quote": "The key factor is that a dependency should be a \"callable\"."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "classes-as-dependencies",
+          "start": 446,
+          "end": 1027,
+          "text": "of support (like completion) for `dict`s, because they can't know their keys and value types. We can do better... ## What makes a dependency Up to now you have seen dependencies declared as functions. But that's not the only way to declare dependencies (although it would probably be the more common). The key factor is that a dependency should be a \"callable\". A \"**callable**\" in Python is anything that Python can \"call\" like a function. So, if you have an object `something` (that might _not_ be a function) and you can \"call\" it (execute it) like: ```Python something() ``` or",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "classes-as-dependencies",
+          "start": 1237,
+          "end": 1832,
+          "text": "For example: ```Python class Cat: def __init__(self, name: str): self.name = name fluffy = Cat(name=\"Mr Fluffy\") ``` In this case, `fluffy` is an instance of the class `Cat`. And to create `fluffy`, you are \"calling\" `Cat`. So, a Python class is also a **callable**. Then, in **FastAPI**, you could use a Python class as a dependency. What FastAPI actually checks is that it is a \"callable\" (function, class or anything else) and the parameters defined. If you pass a \"callable\" as a dependency in **FastAPI**, it will analyze the parameters for that \"callable\", and process them in the same way",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "first-steps",
+          "start": 8679,
+          "end": 9315,
+          "text": "presented as a guideline, not a requirement. For example, when using GraphQL you normally perform all the actions using only `POST` operations. /// ### Step 4: define the **path operation function** This is our \"**path operation function**\": * **path**: is `/`. * **operation**: is `get`. * **function**: is the function below the \"decorator\" (below `@app.get(\"/\")`). {* ../../docs_src/first_steps/tutorial001.py hl[7] *} This is a Python function. It will be called by **FastAPI** whenever it receives a request to the URL \"`/`\" using a `GET` operation. In this case, it is an `async` function. --- You could also define it as a normal",
+          "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "classes-as-dependencies",
+          "start": 3426,
+          "end": 4117,
+          "text": "/// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// The last `CommonQueryParams`, in: ```Python ... Depends(CommonQueryParams) ``` ...is what **FastAPI** will actually use to know what is the dependency. It is from this one that FastAPI will extract the declared parameters and that is what FastAPI will actually call. --- In this case, the first `CommonQueryParams`, in: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, ... ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams ... ``` ////",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "classes-as-dependencies",
+          "start": 2923,
+          "end": 3696,
+          "text": "dependency using this class. {* ../../docs_src/dependencies/tutorial002_an_py310.py hl[19] *} **FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function. ## Type annotation vs `Depends` Notice how we write `CommonQueryParams` twice in the above code: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)] ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// The last `CommonQueryParams`, in: ```Python ... Depends(CommonQueryParams) ``` ...is what **FastAPI** will actually use to know what",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-11",
+      "retriever": "bm25",
+      "question": "After constructing the CommonQueryParams class as a dependency, what does FastAPI pass to the route's commons parameter?",
+      "type": "paraphrase",
+      "answerable": true,
+      "reference_answer": "The new CommonQueryParams instance.",
+      "gold": [
+        {
+          "doc_id": "classes-as-dependencies",
+          "quote": "**FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "classes-as-dependencies",
+          "start": 2923,
+          "end": 3696,
+          "text": "dependency using this class. {* ../../docs_src/dependencies/tutorial002_an_py310.py hl[19] *} **FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function. ## Type annotation vs `Depends` Notice how we write `CommonQueryParams` twice in the above code: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)] ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// The last `CommonQueryParams`, in: ```Python ... Depends(CommonQueryParams) ``` ...is what **FastAPI** will actually use to know what",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "classes-as-dependencies",
+          "start": 3426,
+          "end": 4117,
+          "text": "/// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// The last `CommonQueryParams`, in: ```Python ... Depends(CommonQueryParams) ``` ...is what **FastAPI** will actually use to know what is the dependency. It is from this one that FastAPI will extract the declared parameters and that is what FastAPI will actually call. --- In this case, the first `CommonQueryParams`, in: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, ... ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams ... ``` ////",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "classes-as-dependencies",
+          "start": 5757,
+          "end": 6464,
+          "text": "= Depends(CommonQueryParams) ``` //// ...you write: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends()] ``` //// //// tab | Python 3.8 non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends() ``` //// You declare the dependency as the type of the parameter, and you use `Depends()` without any parameter, instead of having to write the full class *again* inside of `Depends(CommonQueryParams)`. The same example would then look like: {* ../../docs_src/dependencies/tutorial004_an_py310.py hl[19] *} ...and **FastAPI** will know what to do. /// tip If that seems more confusing than helpful, disregard it, you",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "classes-as-dependencies",
+          "start": 5305,
+          "end": 6008,
+          "text": "these cases, in where the dependency is *specifically* a class that **FastAPI** will \"call\" to create an instance of the class itself. For those specific cases, you can do the following: Instead of writing: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)] ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// ...you write: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends()] ``` //// //// tab | Python 3.8 non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "classes-as-dependencies",
+          "start": 4786,
+          "end": 5516,
+          "text": "you with code completion, type checks, etc: <img src=\"/img/tutorial/dependencies/image02.png\"> ## Shortcut But you see that we are having some code repetition here, writing `CommonQueryParams` twice: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)] ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// **FastAPI** provides a shortcut for these cases, in where the dependency is *specifically* a class that **FastAPI** will \"call\" to create an instance of the class itself. For those specific cases, you can do the following: Instead of writing: ////",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function. [1]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "matched",
+        "checked_details": 1,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-12",
+      "retriever": "bm25",
+      "question": "Can I reuse a fixed set of tags for related routes by storing the tags in an enum?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "Yes, FastAPI supports enum-valued tags the same way as plain strings.",
+      "gold": [
+        {
+          "doc_id": "path-operation-configuration",
+          "quote": "In these cases, it could make sense to store the tags in an `Enum`. **FastAPI** supports that the same way as with plain strings:"
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "path-operation-configuration",
+          "start": 1342,
+          "end": 2061,
+          "text": "have a big application, you might end up accumulating **several tags**, and you would want to make sure you always use the **same tag** for related *path operations*. In these cases, it could make sense to store the tags in an `Enum`. **FastAPI** supports that the same way as with plain strings: {* ../../docs_src/path_operation_configuration/tutorial002b.py hl[1,8:10,13,18] *} ## Summary and description You can add a `summary` and `description`: {* ../../docs_src/path_operation_configuration/tutorial003_py310.py hl[18:19] *} ## Description from docstring As descriptions tend to be long and cover multiple lines, you can declare the *path operation* description in the function <abbr title=\"a multi-line string as",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "path-operation-configuration",
+          "start": 856,
+          "end": 1544,
+          "text": "just as a convenience for you, the developer. But it comes directly from Starlette. /// ## Tags You can add tags to your *path operation*, pass the parameter `tags` with a `list` of `str` (commonly just one `str`): {* ../../docs_src/path_operation_configuration/tutorial002_py310.py hl[15,20,25] *} They will be added to the OpenAPI schema and used by the automatic documentation interfaces: <img src=\"/img/tutorial/path-operation-configuration/image01.png\"> ### Tags with Enums If you have a big application, you might end up accumulating **several tags**, and you would want to make sure you always use the **same tag** for related *path operations*. In these cases, it could make sense",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "path-params",
+          "start": 4921,
+          "end": 5646,
+          "text": "parameter* values to be predefined, you can use a standard Python <abbr title=\"Enumeration\">`Enum`</abbr>. ### Create an `Enum` class Import `Enum` and create a sub-class that inherits from `str` and from `Enum`. By inheriting from `str` the API docs will be able to know that the values must be of type `string` and will be able to render correctly. Then create class attributes with fixed values, which will be the available valid values: {* ../../docs_src/path_params/tutorial005.py hl[1,6:9] *} /// info <a href=\"https://docs.python.org/3/library/enum.html\" class=\"external-link\" target=\"_blank\">Enumerations (or enums) are available in Python</a> since version 3.4. /// /// tip If you are wondering, \"AlexNet\", \"ResNet\",",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "body-nested-models",
+          "start": 1229,
+          "end": 1848,
+          "text": "In versions of Python before 3.9, it would be: ```Python from typing import List my_list: List[str] ``` That's all standard Python syntax for type declarations. Use that same standard syntax for model attributes with internal types. So, in our example, we can make `tags` be specifically a \"list of strings\": {* ../../docs_src/body_nested_models/tutorial002_py310.py hl[12] *} ## Set types But then we think about it, and realize that tags shouldn't repeat, they would probably be unique strings. And Python has a special data type for sets of unique items, the `set`. Then we can declare `tags` as a set of strings: {*",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "body-nested-models",
+          "start": 1659,
+          "end": 2247,
+          "text": "that tags shouldn't repeat, they would probably be unique strings. And Python has a special data type for sets of unique items, the `set`. Then we can declare `tags` as a set of strings: {* ../../docs_src/body_nested_models/tutorial003_py310.py hl[12] *} With this, even if you receive a request with duplicate data, it will be converted to a set of unique items. And whenever you output that data, even if the source had duplicates, it will be output as a set of unique items. And it will be annotated / documented accordingly too. ## Nested Models Each attribute of a Pydantic model has",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "### Tags with Enums If you have a big application, you might end up accumulating **several tags**, and you would want to make sure you always use the **same tag** for related *path operations*. [2]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "### Tags with Enums If you have a big application, you might end up accumulating **several tags**, and you would want to make sure you always use the **same tag** for related *path operations*.",
+          "citations": [
+            2
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-13",
+      "retriever": "bm25",
+      "question": "What does a bare asterisk at the beginning of a route signature make Python require for the following parameters?",
+      "type": "fact",
+      "answerable": true,
+      "reference_answer": "They become keyword-only arguments.",
+      "gold": [
+        {
+          "doc_id": "path-params-numeric-validations",
+          "quote": "Pass `*`, as the first parameter of the function. Python won't do anything with that `*`, but it will know that all the following parameters should be called as keyword arguments (key-value pairs), also known as <abbr title=\"From: K-ey W-ord Arg-uments\"><code>kwargs</code></abbr>."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "response-model",
+          "start": 7796,
+          "end": 8364,
+          "text": "Now, for FastAPI, it will see the return type and make sure that what you return includes **only** the fields that are declared in the type. FastAPI does several things internally with Pydantic to make sure that those same rules of class inheritance are not used for the returned data filtering, otherwise you could end up returning much more data than what you expected. This way, you can get the best of both worlds: type annotations with **tooling support** and **data filtering**. ## See it in the docs When you see the automatic docs, you can check that the input",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "response-model",
+          "start": 7405,
+          "end": 7997,
+          "text": "it will include all the fields from both models. We annotate the function return type as `BaseUser`, but we are actually returning a `UserIn` instance. The editor, mypy, and other tools won't complain about this because, in typing terms, `UserIn` is a subclass of `BaseUser`, which means it's a *valid* type when what is expected is anything that is a `BaseUser`. ### FastAPI Data Filtering Now, for FastAPI, it will see the return type and make sure that what you return includes **only** the fields that are declared in the type. FastAPI does several things internally with Pydantic to make",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "query-params",
+          "start": 2641,
+          "end": 3273,
+          "text": "parameters at the same time, **FastAPI** knows which is which. And you don't have to declare them in any specific order. They will be detected by name: {* ../../docs_src/query_params/tutorial004_py310.py hl[6,8] *} ## Required query parameters When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required. If you don't want to add a specific value but just make it optional, set the default as `None`. But when you want to make a query parameter required, you can just not declare any default value: {* ../../docs_src/query_params/tutorial005.py hl[6:7] *} Here the",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "path-params-numeric-validations",
+          "start": 2569,
+          "end": 3136,
+          "text": "or necessary if you use `Annotated`. /// Here's a **small trick** that can be handy, but you won't need it often. If you want to: * declare the `q` query parameter without a `Query` nor any default value * declare the path parameter `item_id` using `Path` * have them in a different order * not use `Annotated` ...Python has a little special syntax for that. Pass `*`, as the first parameter of the function. Python won't do anything with that `*`, but it will know that all the following parameters should be called as keyword arguments (key-value pairs), also known",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "classes-as-dependencies",
+          "start": 5305,
+          "end": 6008,
+          "text": "these cases, in where the dependency is *specifically* a class that **FastAPI** will \"call\" to create an instance of the class itself. For those specific cases, you can do the following: Instead of writing: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)] ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// ...you write: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends()] ``` //// //// tab | Python 3.8 non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        }
+      ],
+      "retrieval": {
+        "hit": 0,
+        "recall": 0.0,
+        "all_evidence": 0,
+        "mrr": 0
+      },
+      "answer": "Python won't do anything with that `*`, but it will know that all the following parameters should be called as keyword arguments (key-value pairs), also known [4]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "Python won't do anything with that `*`, but it will know that all the following parameters should be called as keyword arguments (key-value pairs), also known",
+          "citations": [
+            4
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-14",
+      "retriever": "bm25",
+      "question": "Can I return a path enum member inside a JSON object, and what will the client receive in its place?",
+      "type": "multi_evidence",
+      "answerable": true,
+      "reference_answer": "Yes. A nested enum member is serialized to its corresponding value, a string in the tutorial's example.",
+      "gold": [
+        {
+          "doc_id": "path-params",
+          "quote": "You can return *enum members* from your *path operation*, even nested in a JSON body (e.g. a `dict`)."
+        },
+        {
+          "doc_id": "path-params",
+          "quote": "They will be converted to their corresponding values (strings in this case) before returning them to the client:"
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "path-params",
+          "start": 6355,
+          "end": 7097,
+          "text": "`ModelName`: {* ../../docs_src/path_params/tutorial005.py hl[17] *} #### Get the *enumeration value* You can get the actual value (a `str` in this case) using `model_name.value`, or in general, `your_enum_member.value`: {* ../../docs_src/path_params/tutorial005.py hl[20] *} /// tip You could also access the value `\"lenet\"` with `ModelName.lenet.value`. /// #### Return *enumeration members* You can return *enum members* from your *path operation*, even nested in a JSON body (e.g. a `dict`). They will be converted to their corresponding values (strings in this case) before returning them to the client: {* ../../docs_src/path_params/tutorial005.py hl[18,21,23] *} In your client you will get a JSON response like: ```JSON { \"model_name\":",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "path-params",
+          "start": 5865,
+          "end": 6647,
+          "text": "the enum class you created (`ModelName`): {* ../../docs_src/path_params/tutorial005.py hl[16] *} ### Check the docs Because the available values for the *path parameter* are predefined, the interactive docs can show them nicely: <img src=\"/img/tutorial/path-params/image03.png\"> ### Working with Python *enumerations* The value of the *path parameter* will be an *enumeration member*. #### Compare *enumeration members* You can compare it with the *enumeration member* in your created enum `ModelName`: {* ../../docs_src/path_params/tutorial005.py hl[17] *} #### Get the *enumeration value* You can get the actual value (a `str` in this case) using `model_name.value`, or in general, `your_enum_member.value`: {* ../../docs_src/path_params/tutorial005.py hl[20] *} /// tip You could",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-model",
+          "start": 455,
+          "end": 998,
+          "text": "the returned data. * If the data is invalid (e.g. you are missing a field), it means that *your* app code is broken, not returning what it should, and it will return a server error instead of returning incorrect data. This way you and your clients can be certain that they will receive the data and the data shape expected. * Add a **JSON Schema** for the response, in the OpenAPI *path operation*. * This will be used by the **automatic docs**. * It will also be used by automatic client code generation tools. But most importantly: * It will",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "response-model",
+          "start": 803,
+          "end": 1374,
+          "text": "for the response, in the OpenAPI *path operation*. * This will be used by the **automatic docs**. * It will also be used by automatic client code generation tools. But most importantly: * It will **limit and filter** the output data to what is defined in the return type. * This is particularly important for **security**, we'll see more of that below. ## `response_model` Parameter There are some cases where you need or want to return some data that is not exactly what the type declares. For example, you could want to **return a dictionary** or a database object, but",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "handling-errors",
+          "start": 1519,
+          "end": 2176,
+          "text": "the HTTP error from the `HTTPException` to the client. The benefit of raising an exception over `return`ing a value will be more evident in the section about Dependencies and Security. In this example, when the client requests an item by an ID that doesn't exist, raise an exception with a status code of `404`: {* ../../docs_src/handling_errors/tutorial001.py hl[11] *} ### The resulting response If the client requests `http://example.com/items/foo` (an `item_id` `\"foo\"`), that client will receive an HTTP status code of 200, and a JSON response of: ```JSON { \"item\": \"The Foo Wrestlers\" } ``` But if the client requests `http://example.com/items/bar` (a",
+          "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "#### Return *enumeration members* You can return *enum members* from your *path operation*, even nested in a JSON body (e.g. [1] This way you and your clients can be certain that they will receive the data and the data shape expected. [3]",
+      "abstained": false,
+      "claims": [
+        {
+          "text": "#### Return *enumeration members* You can return *enum members* from your *path operation*, even nested in a JSON body (e.g.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "This way you and your clients can be certain that they will receive the data and the data shape expected.",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-15",
+      "retriever": "bm25",
+      "question": "What is the default limit in the CommonQueryParams dependency example, and what is the type of its optional q input?",
+      "type": "multi_evidence",
+      "answerable": true,
+      "reference_answer": "limit defaults to 100 and q is a string.",
+      "gold": [
+        {
+          "doc_id": "classes-as-dependencies",
+          "quote": "An optional `q` query parameter that is a `str`."
+        },
+        {
+          "doc_id": "classes-as-dependencies",
+          "quote": "A `limit` query parameter that is an `int`, with a default of `100`."
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "classes-as-dependencies",
+          "start": 2585,
+          "end": 3191,
+          "text": "cases, it will have: * An optional `q` query parameter that is a `str`. * A `skip` query parameter that is an `int`, with a default of `0`. * A `limit` query parameter that is an `int`, with a default of `100`. In both cases the data will be converted, validated, documented on the OpenAPI schema, etc. ## Use it Now you can declare your dependency using this class. {* ../../docs_src/dependencies/tutorial002_an_py310.py hl[19] *} **FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function. ## Type",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "classes-as-dependencies",
+          "start": 2025,
+          "end": 2760,
+          "text": "with no parameters. Then, we can change the dependency \"dependable\" `common_parameters` from above to the class `CommonQueryParams`: {* ../../docs_src/dependencies/tutorial002_an_py310.py hl[11:15] *} Pay attention to the `__init__` method used to create the instance of the class: {* ../../docs_src/dependencies/tutorial002_an_py310.py hl[12] *} ...it has the same parameters as our previous `common_parameters`: {* ../../docs_src/dependencies/tutorial001_an_py310.py hl[8] *} Those parameters are what **FastAPI** will use to \"solve\" the dependency. In both cases, it will have: * An optional `q` query parameter that is a `str`. * A `skip` query parameter that is an `int`, with a default of `0`. * A `limit` query parameter that is",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "query-params",
+          "start": 1221,
+          "end": 1892,
+          "text": "going to: ``` http://127.0.0.1:8000/items/?skip=0&limit=10 ``` But if you go to, for example: ``` http://127.0.0.1:8000/items/?skip=20 ``` The parameter values in your function will be: * `skip=20`: because you set it in the URL * `limit=10`: because that was the default value ## Optional parameters The same way, you can declare optional query parameters, by setting their default to `None`: {* ../../docs_src/query_params/tutorial002_py310.py hl[7] *} In this case, the function parameter `q` will be optional, and will be `None` by default. /// check Also notice that **FastAPI** is smart enough to notice that the path parameter `item_id` is a path parameter and `q`",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "dependencies",
+          "start": 1675,
+          "end": 2341,
+          "text": "In this case, this dependency expects: * An optional query parameter `q` that is a `str`. * An optional query parameter `skip` that is an `int`, and by default is `0`. * An optional query parameter `limit` that is an `int`, and by default is `100`. And then it just returns a `dict` containing those values. /// info FastAPI added support for `Annotated` (and started recommending it) in version 0.95.0. If you have an older version, you would get errors when trying to use `Annotated`. Make sure you [Upgrade the FastAPI version](../../deployment/versions.md#upgrading-the-fastapi-versions){.internal-link target=_blank} to at least 0.95.1 before using `Annotated`.",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "classes-as-dependencies",
+          "start": 2923,
+          "end": 3696,
+          "text": "dependency using this class. {* ../../docs_src/dependencies/tutorial002_an_py310.py hl[19] *} **FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function. ## Type annotation vs `Depends` Notice how we write `CommonQueryParams` twice in the above code: //// tab | Python 3.8+ ```Python commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)] ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python commons: CommonQueryParams = Depends(CommonQueryParams) ``` //// The last `CommonQueryParams`, in: ```Python ... Depends(CommonQueryParams) ``` ...is what **FastAPI** will actually use to know what",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-16",
+      "retriever": "bm25",
+      "question": "In the separate test-file example, what file contains the tests, and how can it import app if both modules are in the same package?",
+      "type": "multi_evidence",
+      "answerable": true,
+      "reference_answer": "The tests are in test_main.py. Use a relative import of app from main, e.g. from .main import app.",
+      "gold": [
+        {
+          "doc_id": "testing",
+          "quote": "Then you could have a file `test_main.py` with your tests."
+        },
+        {
+          "doc_id": "testing",
+          "quote": "Because this file is in the same package, you can use relative imports to import the object `app` from the `main` module (`main.py`):"
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "testing",
+          "start": 2526,
+          "end": 3135,
+          "text": "Then you could have a file `test_main.py` with your tests. It could live on the same Python package (the same directory with a `__init__.py` file): ``` hl_lines=\"5\" . ├── app │ ├── __init__.py │ ├── main.py │ └── test_main.py ``` Because this file is in the same package, you can use relative imports to import the object `app` from the `main` module (`main.py`): {* ../../docs_src/app_testing/test_main.py hl[3] *} ...and have the code for the tests just like before. ## Testing: extended example Now let's extend this example and add more details to see how to test different parts. ### Extended **FastAPI**",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "testing",
+          "start": 2068,
+          "end": 2724,
+          "text": "you probably would have your tests in a different file. And your **FastAPI** application might also be composed of several files/modules, etc. ### **FastAPI** app file Let's say you have a file structure as described in [Bigger Applications](bigger-applications.md){.internal-link target=_blank}: ``` . ├── app │ ├── __init__.py │ └── main.py ``` In the file `main.py` you have your **FastAPI** app: {* ../../docs_src/app_testing/main.py *} ### Testing file Then you could have a file `test_main.py` with your tests. It could live on the same Python package (the same directory with a `__init__.py` file): ``` hl_lines=\"5\" . ├── app │ ├── __init__.py │ ├──",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "testing",
+          "start": 2933,
+          "end": 3512,
+          "text": "hl[3] *} ...and have the code for the tests just like before. ## Testing: extended example Now let's extend this example and add more details to see how to test different parts. ### Extended **FastAPI** app file Let's continue with the same file structure as before: ``` . ├── app │ ├── __init__.py │ ├── main.py │ └── test_main.py ``` Let's say that now the file `main.py` with your **FastAPI** app has some other **path operations**. It has a `GET` operation that could return an error. It has a `POST` operation that could return several errors. Both *path operations* require",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "testing",
+          "start": 3767,
+          "end": 4489,
+          "text": "../../docs_src/app_testing/app_b_an/main.py!} ``` //// //// tab | Python 3.10+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python {!> ../../docs_src/app_testing/app_b_py310/main.py!} ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python {!> ../../docs_src/app_testing/app_b/main.py!} ``` //// ### Extended testing file You could then update `test_main.py` with the extended tests: {* ../../docs_src/app_testing/app_b/test_main.py *} Whenever you need the client to pass information in the request and you don't know how to, you can search (Google) how to do it in `httpx`, or even how to do it with `requests`, as HTTPX's",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "testing",
+          "start": 1595,
+          "end": 2284,
+          "text": "provides the same `starlette.testclient` as `fastapi.testclient` just as a convenience for you, the developer. But it comes directly from Starlette. /// /// tip If you want to call `async` functions in your tests apart from sending requests to your FastAPI application (e.g. asynchronous database functions), have a look at the [Async Tests](../advanced/async-tests.md){.internal-link target=_blank} in the advanced tutorial. /// ## Separating tests In a real application, you probably would have your tests in a different file. And your **FastAPI** application might also be composed of several files/modules, etc. ### **FastAPI** app file Let's say you have a file structure as described",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-17",
+      "retriever": "bm25",
+      "question": "Can I return a directly annotated Response subclass, and what two example subclasses does the response model tutorial mention?",
+      "type": "multi_evidence",
+      "answerable": true,
+      "reference_answer": "Yes. FastAPI handles a Response subclass directly. The examples include RedirectResponse and JSONResponse.",
+      "gold": [
+        {
+          "doc_id": "response-model",
+          "quote": "This simple case is handled automatically by FastAPI because the return type annotation is the class (or a subclass of) `Response`."
+        },
+        {
+          "doc_id": "response-model",
+          "quote": "both `RedirectResponse` and `JSONResponse` are subclasses of `Response`"
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "response-model",
+          "start": 9103,
+          "end": 9779,
+          "text": "is handled automatically by FastAPI because the return type annotation is the class (or a subclass of) `Response`. And tools will also be happy because both `RedirectResponse` and `JSONResponse` are subclasses of `Response`, so the type annotation is correct. ### Annotate a Response Subclass You can also use a subclass of `Response` in the type annotation: {* ../../docs_src/response_model/tutorial003_03.py hl[8:9] *} This will also work because `RedirectResponse` is a subclass of `Response`, and FastAPI will automatically handle this simple case. ### Invalid Return Type Annotations But when you return some other arbitrary object that is not a valid Pydantic type (e.g.",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "response-model",
+          "start": 8621,
+          "end": 9334,
+          "text": "Annotations There might be cases where you return something that is not a valid Pydantic field and you annotate it in the function, only to get the support provided by tooling (the editor, mypy, etc). ### Return a Response Directly The most common case would be [returning a Response directly as explained later in the advanced docs](../advanced/response-directly.md){.internal-link target=_blank}. {* ../../docs_src/response_model/tutorial003_02.py hl[8,10:11] *} This simple case is handled automatically by FastAPI because the return type annotation is the class (or a subclass of) `Response`. And tools will also be happy because both `RedirectResponse` and `JSONResponse` are subclasses of `Response`, so the",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "body-fields",
+          "start": 886,
+          "end": 1520,
+          "text": "itself a subclass of Pydantic's `FieldInfo` class. And Pydantic's `Field` returns an instance of `FieldInfo` as well. `Body` also returns objects of a subclass of `FieldInfo` directly. And there are others you will see later that are subclasses of the `Body` class. Remember that when you import `Query`, `Path`, and others from `fastapi`, those are actually functions that return special classes. /// /// tip Notice how each model's attribute with a type, default value and `Field` has the same structure as a *path operation function's* parameter, with `Field` instead of `Path`, `Query` and `Body`. /// ## Add extra information You",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-fields/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "response-model",
+          "start": 5448,
+          "end": 6047,
+          "text": "care of filtering out all the data that is not declared in the output model (using Pydantic). ### `response_model` or Return Type In this case, because the two models are different, if we annotated the function return type as `UserOut`, the editor and tools would complain that we are returning an invalid type, as those are different classes. That's why in this example we have to declare it in the `response_model` parameter. ...but continue reading below to see how to overcome that. ## Return Type and Data Filtering Let's continue from the previous example. We wanted to **annotate the function",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "body-fields",
+          "start": 452,
+          "end": 1110,
+          "text": "all the rest (`Query`, `Path`, `Body`, etc). /// ## Declare model attributes You can then use `Field` with model attributes: {* ../../docs_src/body_fields/tutorial001_an_py310.py hl[11:14] *} `Field` works the same way as `Query`, `Path` and `Body`, it has all the same parameters, etc. /// note | Technical Details Actually, `Query`, `Path` and others you'll see next create objects of subclasses of a common `Param` class, which is itself a subclass of Pydantic's `FieldInfo` class. And Pydantic's `Field` returns an instance of `FieldInfo` as well. `Body` also returns objects of a subclass of `FieldInfo` directly. And there are others you will see later",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-fields/"
+        }
+      ],
+      "retrieval": {
+        "hit": 1,
+        "recall": 1.0,
+        "all_evidence": 1,
+        "mrr": 1.0
+      },
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-18",
+      "retriever": "bm25",
+      "question": "Which Docker health-check interval is used in the First Steps tutorial?",
+      "type": "unanswerable",
+      "answerable": false,
+      "reference_answer": null,
+      "gold": [],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "first-steps",
+          "start": 9131,
+          "end": 9800,
+          "text": "will be called by **FastAPI** whenever it receives a request to the URL \"`/`\" using a `GET` operation. In this case, it is an `async` function. --- You could also define it as a normal function instead of `async def`: {* ../../docs_src/first_steps/tutorial003.py hl[7] *} /// note If you don't know the difference, check the [Async: *\"In a hurry?\"*](../async.md#in-a-hurry){.internal-link target=_blank}. /// ### Step 5: return the content {* ../../docs_src/first_steps/tutorial001.py hl[8] *} You can return a `dict`, `list`, singular values as `str`, `int`, etc. You can also return Pydantic models (you'll see more about that later). There are many other objects and",
+          "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "first-steps",
+          "start": 5816,
+          "end": 6547,
+          "text": "could also use it to generate code automatically, for clients that communicate with your API. For example, frontend, mobile or IoT applications. ## Recap, step by step ### Step 1: import `FastAPI` {* ../../docs_src/first_steps/tutorial001.py hl[1] *} `FastAPI` is a Python class that provides all the functionality for your API. /// note | Technical Details `FastAPI` is a class that inherits directly from `Starlette`. You can use all the <a href=\"https://www.starlette.io/\" class=\"external-link\" target=\"_blank\">Starlette</a> functionality with `FastAPI` too. /// ### Step 2: create a `FastAPI` \"instance\" {* ../../docs_src/first_steps/tutorial001.py hl[3] *} Here the `app` variable will be an \"instance\" of the class `FastAPI`.",
+          "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-model",
+          "start": 8173,
+          "end": 8821,
+          "text": "way, you can get the best of both worlds: type annotations with **tooling support** and **data filtering**. ## See it in the docs When you see the automatic docs, you can check that the input model and output model will both have their own JSON Schema: <img src=\"/img/tutorial/response-model/image01.png\"> And both models will be used for the interactive API documentation: <img src=\"/img/tutorial/response-model/image02.png\"> ## Other Return Type Annotations There might be cases where you return something that is not a valid Pydantic field and you annotate it in the function, only to get the support provided by tooling (the editor, mypy, etc).",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "response-status-code",
+          "start": 1692,
+          "end": 2234,
+          "text": "most. * `200` is the default status code, which means everything was \"OK\". * Another example would be `201`, \"Created\". It is commonly used after creating a new record in the database. * A special case is `204`, \"No Content\". This response is used when there is no content to return to the client, and so the response must not have a body. * **`300 - 399`** are for \"Redirection\". Responses with these status codes may or may not have a body, except for `304`, \"Not Modified\", which must not have one. * **`400 - 499`** are for \"Client error\"",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "path-params",
+          "start": 1941,
+          "end": 2753,
+          "text": "which is not an `int`. The same error would appear if you provided a `float` instead of an `int`, as in: <a href=\"http://127.0.0.1:8000/items/4.2\" class=\"external-link\" target=\"_blank\">http://127.0.0.1:8000/items/4.2</a> /// check So, with the same Python type declaration, **FastAPI** gives you data validation. Notice that the error also clearly states exactly the point where the validation didn't pass. This is incredibly helpful while developing and debugging code that interacts with your API. /// ## Documentation And when you open your browser at <a href=\"http://127.0.0.1:8000/docs\" class=\"external-link\" target=\"_blank\">http://127.0.0.1:8000/docs</a>, you will see an automatic, interactive, API documentation like: <img src=\"/img/tutorial/path-params/image01.png\"> /// check Again, just with that same",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/"
+        }
+      ],
+      "retrieval": null,
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-19",
+      "retriever": "bm25",
+      "question": "What retention period do the tutorials configure for logs shipped to Loki?",
+      "type": "unanswerable",
+      "answerable": false,
+      "reference_answer": null,
+      "gold": [],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "path-operation-configuration",
+          "start": 0,
+          "end": 652,
+          "text": "# Path Operation Configuration There are several parameters that you can pass to your *path operation decorator* to configure it. /// warning Notice that these parameters are passed directly to the *path operation decorator*, not to your *path operation function*. /// ## Response Status Code You can define the (HTTP) `status_code` to be used in the response of your *path operation*. You can pass directly the `int` code, like `404`. But if you don't remember what each number code is for, you can use the shortcut constants in `status`: {* ../../docs_src/path_operation_configuration/tutorial001_py310.py hl[1,15] *} That status code will be used in",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "path-operation-configuration",
+          "start": 3510,
+          "end": 3894,
+          "text": "marked as deprecated in the interactive docs: <img src=\"/img/tutorial/path-operation-configuration/image04.png\"> Check how deprecated and non-deprecated *path operations* look like: <img src=\"/img/tutorial/path-operation-configuration/image05.png\"> ## Recap You can configure and add metadata for your *path operations* easily by passing parameters to the *path operation decorators*.",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-model",
+          "start": 1186,
+          "end": 1759,
+          "text": "There are some cases where you need or want to return some data that is not exactly what the type declares. For example, you could want to **return a dictionary** or a database object, but **declare it as a Pydantic model**. This way the Pydantic model would do all the data documentation, validation, etc. for the object that you returned (e.g. a dictionary or database object). If you added the return type annotation, tools and editors would complain with a (correct) error telling you that your function is returning a type (e.g. a dict) that is different from what you",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "classes-as-dependencies",
+          "start": 6197,
+          "end": 6578,
+          "text": "class *again* inside of `Depends(CommonQueryParams)`. The same example would then look like: {* ../../docs_src/dependencies/tutorial004_an_py310.py hl[19] *} ...and **FastAPI** will know what to do. /// tip If that seems more confusing than helpful, disregard it, you don't *need* it. It is just a shortcut. Because **FastAPI** cares about helping you minimize code repetition. ///",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "query-params-str-validations",
+          "start": 1373,
+          "end": 1967,
+          "text": "in the type for the `q` parameter Remember I told you before that `Annotated` can be used to add metadata to your parameters in the [Python Types Intro](../python-types.md#type-hints-with-metadata-annotations){.internal-link target=_blank}? Now it's the time to use it with FastAPI. 🚀 We had this type annotation: //// tab | Python 3.10+ ```Python q: str | None = None ``` //// //// tab | Python 3.8+ ```Python q: Union[str, None] = None ``` //// What we will do is wrap that with `Annotated`, so it becomes: //// tab | Python 3.10+ ```Python q: Annotated[str | None] = None ``` //// //// tab |",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+        }
+      ],
+      "retrieval": null,
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "offline-direct-20",
+      "retriever": "bm25",
+      "question": "Which CDN cache key policy does the tutorial use for responses to GET requests with query parameters?",
+      "type": "unanswerable",
+      "answerable": false,
+      "reference_answer": null,
+      "gold": [],
+      "chunks": [
+        {
+          "rank": 1,
+          "doc_id": "handling-errors",
+          "start": 3694,
+          "end": 4386,
+          "text": "code of `418` and a JSON content of: ```JSON {\"message\": \"Oops! yolo did something. There goes a rainbow...\"} ``` /// note | Technical Details You could also use `from starlette.requests import Request` and `from starlette.responses import JSONResponse`. **FastAPI** provides the same `starlette.responses` as `fastapi.responses` just as a convenience for you, the developer. But most of the available responses come directly from Starlette. The same with `Request`. /// ## Override the default exception handlers **FastAPI** has some default exception handlers. These handlers are in charge of returning the default JSON responses when you `raise` an `HTTPException` and when the request has",
+          "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/"
+        },
+        {
+          "rank": 2,
+          "doc_id": "sub-dependencies",
+          "start": 2693,
+          "end": 3439,
+          "text": "async def needy_dependency(fresh_value: Annotated[str, Depends(get_value, use_cache=False)]): return {\"fresh_value\": fresh_value} ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python hl_lines=\"1\" async def needy_dependency(fresh_value: str = Depends(get_value, use_cache=False)): return {\"fresh_value\": fresh_value} ``` //// ## Recap Apart from all the fancy words used here, the **Dependency Injection** system is quite simple. Just functions that look the same as the *path operation functions*. But still, it is very powerful, and allows you to declare arbitrarily deeply nested dependency \"graphs\" (trees). /// tip All this might not seem as useful with these simple examples.",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/"
+        },
+        {
+          "rank": 3,
+          "doc_id": "response-status-code",
+          "start": 2041,
+          "end": 2595,
+          "text": "- 399`** are for \"Redirection\". Responses with these status codes may or may not have a body, except for `304`, \"Not Modified\", which must not have one. * **`400 - 499`** are for \"Client error\" responses. These are the second type you would probably use the most. * An example is `404`, for a \"Not Found\" response. * For generic errors from the client, you can just use `400`. * `500 - 599` are for server errors. You almost never use them directly. When something goes wrong at some part in your application code, or server, it will automatically return",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        },
+        {
+          "rank": 4,
+          "doc_id": "sub-dependencies",
+          "start": 2285,
+          "end": 3000,
+          "text": "\"dependants\" that need it in that specific request, instead of calling the dependency multiple times for the same request. In an advanced scenario where you know you need the dependency to be called at every step (possibly multiple times) in the same request instead of using the \"cached\" value, you can set the parameter `use_cache=False` when using `Depends`: //// tab | Python 3.8+ ```Python hl_lines=\"1\" async def needy_dependency(fresh_value: Annotated[str, Depends(get_value, use_cache=False)]): return {\"fresh_value\": fresh_value} ``` //// //// tab | Python 3.8+ non-Annotated /// tip Prefer to use the `Annotated` version if possible. /// ```Python hl_lines=\"1\" async def needy_dependency(fresh_value: str =",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/"
+        },
+        {
+          "rank": 5,
+          "doc_id": "response-status-code",
+          "start": 1333,
+          "end": 1888,
+          "text": "code of 3 digits as part of the response. These status codes have a name associated to recognize them, but the important part is the number. In short: * `100 - 199` are for \"Information\". You rarely use them directly. Responses with these status codes cannot have a body. * **`200 - 299`** are for \"Successful\" responses. These are the ones you would use the most. * `200` is the default status code, which means everything was \"OK\". * Another example would be `201`, \"Created\". It is commonly used after creating a new record in the database. * A special",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+        }
+      ],
+      "retrieval": null,
+      "answer": "The retrieved passages do not provide enough evidence to answer.",
+      "abstained": true,
+      "claims": [],
+      "evidence_check": {
+        "version": "cited-literals-v1",
+        "status": "unchecked",
+        "checked_details": 0,
+        "issues": []
+      }
+    }
+  ]
+}

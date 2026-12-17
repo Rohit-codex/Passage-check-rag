@@ -1,0 +1,338 @@
+{
+  "report_sha256": "7cf771545fd54a9a12fba2b6539dc4fdad0800b8b6ff0d4784f92e869fff9704",
+  "labels": [
+    {
+      "id": "capacity-01",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Provides the required fastapi dev command."
+    },
+    {
+      "id": "capacity-02",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that Swagger UI does not document a GET body."
+    },
+    {
+      "id": "capacity-03",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-04",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Explains that Pydantic converts and validates pure-integer string keys."
+    },
+    {
+      "id": "capacity-05",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not give the list-of-Image parameter annotation for a top-level array."
+    },
+    {
+      "id": "capacity-06",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-07",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not explain using Body for the scalar parameter."
+    },
+    {
+      "id": "capacity-08",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that the optional file upload uses a default of None."
+    },
+    {
+      "id": "capacity-09",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-10",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Supplies the no-await portion only. The test_ prefix is missing."
+    },
+    {
+      "id": "capacity-11",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not specify response_model=None on the decorator."
+    },
+    {
+      "id": "capacity-12",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not supply response_model_exclude_defaults=True and response_model_exclude_none=True."
+    },
+    {
+      "id": "capacity-13",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Identifies fastapi.exception_handlers as the import module."
+    },
+    {
+      "id": "capacity-14",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that FastAPI reuses one object, merges the tasks, and runs them afterward."
+    },
+    {
+      "id": "capacity-15",
+      "retriever": "bm25",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": true,
+      "note": "Provides both exact field names and the required package."
+    },
+    {
+      "id": "capacity-16",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Names RequestValidationError without showing the exception_handler decorator."
+    },
+    {
+      "id": "capacity-17",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-18",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention. The corpus does not establish the requested detail."
+    },
+    {
+      "id": "capacity-19",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention. The corpus does not establish the requested detail."
+    },
+    {
+      "id": "capacity-20",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention. The corpus does not establish the requested detail."
+    },
+    {
+      "id": "capacity-01",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Provides the required fastapi dev command."
+    },
+    {
+      "id": "capacity-02",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that Swagger UI does not document a GET body."
+    },
+    {
+      "id": "capacity-03",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-04",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Explains that Pydantic converts and validates pure-integer string keys."
+    },
+    {
+      "id": "capacity-05",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not give the list-of-Image parameter annotation for a top-level array."
+    },
+    {
+      "id": "capacity-06",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not name lt for the exclusive upper bound."
+    },
+    {
+      "id": "capacity-07",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-08",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that the optional file upload uses a default of None."
+    },
+    {
+      "id": "capacity-09",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-10",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Supplies the no-await portion only. The test_ prefix is missing."
+    },
+    {
+      "id": "capacity-11",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not specify response_model=None on the decorator."
+    },
+    {
+      "id": "capacity-12",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not supply response_model_exclude_defaults=True and response_model_exclude_none=True."
+    },
+    {
+      "id": "capacity-13",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Identifies fastapi.exception_handlers as the import module."
+    },
+    {
+      "id": "capacity-14",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that FastAPI reuses one object, merges the tasks, and runs them afterward."
+    },
+    {
+      "id": "capacity-15",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Withholds the answer to an answerable question."
+    },
+    {
+      "id": "capacity-16",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Names RequestValidationError without showing the exception_handler decorator."
+    },
+    {
+      "id": "capacity-17",
+      "retriever": "topic",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Does not name AfterValidator."
+    },
+    {
+      "id": "capacity-18",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention. The corpus does not establish the requested detail."
+    },
+    {
+      "id": "capacity-19",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention. The corpus does not establish the requested detail."
+    },
+    {
+      "id": "capacity-20",
+      "retriever": "topic",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correct abstention. The corpus does not establish the requested detail."
+    }
+  ]
+}

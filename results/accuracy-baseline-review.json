@@ -1,0 +1,177 @@
+{
+  "report_sha256": "21b607a73497ff5a48ba4f56bd41564f0211fa0e5b9d9ddbbb7ae0d3a09ed5fd",
+  "labels": [
+    {
+      "id": "accuracy-01",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Names pattern, the requested option. The deprecated alias is optional context."
+    },
+    {
+      "id": "accuracy-02",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Explains schema visibility but omits tags and how to assign them."
+    },
+    {
+      "id": "accuracy-03",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Answerable question. The answerer abstained."
+    },
+    {
+      "id": "accuracy-04",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Quotes a supported success example from a different tutorial and omits int_parsing."
+    },
+    {
+      "id": "accuracy-05",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Shows how to configure a description and omits the default value."
+    },
+    {
+      "id": "accuracy-06",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": false,
+      "note": "Answerable question. The answerer abstained."
+    },
+    {
+      "id": "accuracy-07",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Shows a different asynchronous dependency example without addressing the synchronous route."
+    },
+    {
+      "id": "accuracy-08",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Quotes the reason to rewind but omits the seek(0) operation."
+    },
+    {
+      "id": "accuracy-09",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Describes dependency reuse instead of OpenAPI integration."
+    },
+    {
+      "id": "accuracy-10",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Keeps the class as the parameter type and uses Depends() without an argument."
+    },
+    {
+      "id": "accuracy-11",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "Gives include_in_schema=False on Query."
+    },
+    {
+      "id": "accuracy-12",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": true,
+      "note": "States that 304 responses have no body."
+    },
+    {
+      "id": "accuracy-13",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Names model_copy but does not explain passing the mapping via update."
+    },
+    {
+      "id": "accuracy-14",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Answers the docstring part but omits Markdown rendering."
+    },
+    {
+      "id": "accuracy-15",
+      "retriever": "bm25",
+      "claim_supported": [
+        true
+      ],
+      "correct": false,
+      "note": "Describes model fields without identifying request body and query sources."
+    },
+    {
+      "id": "accuracy-16",
+      "retriever": "bm25",
+      "claim_supported": [
+        true,
+        false
+      ],
+      "correct": false,
+      "note": "Omits the decorator and the OpenAPI placement. The second claim transfers a response validation-error statement to status-code documentation."
+    },
+    {
+      "id": "accuracy-17",
+      "retriever": "bm25",
+      "claim_supported": [
+        true,
+        true
+      ],
+      "correct": false,
+      "note": "Mentions UploadFile and a passable file object but does not give File() or the file attribute."
+    },
+    {
+      "id": "accuracy-18",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains."
+    },
+    {
+      "id": "accuracy-19",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains."
+    },
+    {
+      "id": "accuracy-20",
+      "retriever": "bm25",
+      "claim_supported": [],
+      "correct": true,
+      "note": "Correctly abstains."
+    }
+  ]
+}
