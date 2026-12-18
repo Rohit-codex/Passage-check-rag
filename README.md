@@ -2,7 +2,7 @@
 
 **RAG Answer Quality Lab**
 
-[Try the live demo](https://passagecheck.onrender.com/)
+[Try the live app](https://passagecheck.onrender.com/) · [Watch the 2-minute demo on Google Drive](https://drive.google.com/file/d/1owxqRc7kwPbne3_wTwrZibyuDrcGqQ0F/view?usp=sharing)
 
 PassageCheck answers questions over 25 pinned FastAPI tutorials and shows the passages behind each answer. The evaluation harness compares keyword and semantic retrieval on the same question set, then checks whether the retrieved evidence supports the answer's claims.
 
